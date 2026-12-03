@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0D10">
+<title>Signalman Privacy Policy</title>
+<meta name="description" content="What Signalman can see and what it cannot: what stays on your iPhone and your machine, what the relay holds, what Apple's push service sees, purchases, usage statistics, and how to delete it.">
+<link rel="icon" href="../img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<style>
+/* shared:start */
+/* Signalman support site: one style for every page. Tokens from design-system.md (night is canonical; day under
+   prefers-color-scheme: light). Five text styles: plate, title, headline, body, command. */
+:root{
+  color-scheme:dark;
+  --panel:#0B0D10;--raised:#12151A;--inset:#07090B;--hairline:#232830;
+  --ink:#EDEFF2;--ink2:#9AA3AE;--ink3:#7A838E;
+  --clear:#35D07F;--caution:#FFB020;--stop:#FF4D3D;
+  --ticket:#E9E2CF;--tink:#15171A;--tink2:#555450;--trule:#C9C0A6;--tedge:transparent;
+  --glyph:invert(.93);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    color-scheme:light;
+    --panel:#F3F1EB;--raised:#FBFAF6;--inset:#E9E6DD;--hairline:#D5D1C5;
+    --ink:#14171B;--ink2:#565D66;--ink3:#62686F;
+    --clear:#0E8F4F;--caution:#B56A00;--stop:#C92A1C;
+    --ticket:#FFFDF6;--trule:#DAD4C2;--tedge:#DAD4C2;
+    --glyph:invert(.08);
+  }
+}
+/* The header is the signal box at night in both schemes: the photograph's own ground is the night panel. */
+.night{
+  color-scheme:dark;
+  --panel:#0B0D10;--hairline:#232830;--ink:#EDEFF2;--ink2:#9AA3AE;--ink3:#7A838E;
+  background:#0B0D10;color:var(--ink2);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--panel)}
+body{margin:0;background:var(--panel);color:var(--ink2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink3);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-10000px;top:8px;background:#0B0D10;color:#EDEFF2;padding:10px 14px;border-radius:6px;z-index:2}
+.skip:focus{left:16px}
+
+/* The five styles */
+.plate{margin:0;font-family:var(--sans);font-size:12.5px;line-height:1.35;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--ink2)}
+h1{margin:10px 0 14px;font:700 clamp(28px,4.4vw,36px)/1.12 var(--sans);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+h2{margin:6px 0 14px;font:700 22px/1.25 var(--sans);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+h3{margin:30px 0 6px;font:600 17px/1.4 var(--sans);color:var(--ink)}
+p,li,dd{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+strong{font-weight:600;color:var(--ink)}
+code{font-family:var(--mono);font-size:.9em;color:var(--ink);overflow-wrap:anywhere}
+code.nb{white-space:nowrap}
+.says{color:var(--ink)}
+.key{margin:0 0 14px;padding:12px 14px;background:var(--inset);border-radius:6px}
+.key code{font-size:14px;line-height:1.5}
+.note{font-size:15px;color:var(--ink3)}
+.intro .updated{margin:14px 0 0}
+
+/* Frame */
+.frame{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.frame{padding:0 24px}}
+@media (min-width:1000px){.frame{padding:0 40px}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;border-bottom:1px solid var(--hairline)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:56px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.brand img{display:block;width:30px;height:30px;border-radius:7px}
+.pages{display:flex;flex-wrap:wrap;column-gap:20px}
+.pages a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-size:12.5px;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+
+/* The header photograph and the page's one statement */
+.hero{padding:24px 0 28px}
+.hero figure{margin:0}
+.hero img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);
+  mask-composite:intersect}
+.intro{max-width:640px}
+h1 .line{display:inline-block}
+.intro .lede{margin:0;color:var(--ink2)}
+.hero.wide figure{margin-bottom:12px}
+.hero.side{display:grid;row-gap:18px}
+.hero.side img{height:232px;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 12%);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 12%)}
+.focus-ticket{object-position:62% 58%}
+.focus-lamp{object-position:50% 26%}
+.focus-lever{object-position:58% 30%}
+@media (min-width:820px){
+  .hero{padding:32px 0 56px}
+  .hero.side{grid-template-columns:minmax(0,1fr) 340px;column-gap:48px;align-items:center}
+  .hero.side figure{order:2}
+  .hero.side img{height:auto;object-fit:initial}
+}
+
+/* Body and the station index */
+.page{padding-bottom:72px}
+@media (min-width:1000px){.page{display:grid;grid-template-columns:minmax(0,680px) 220px;justify-content:space-between;column-gap:48px}}
+main{max-width:680px;min-width:0}
+main > section{padding-top:56px;scroll-margin-top:8px}
+main > section:first-of-type{padding-top:40px}
+.rail{display:none}
+@media (min-width:1000px){.rail{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:48px 0 24px}}
+.stations{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.stations::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:var(--hairline)}
+.stations li{position:relative;margin:0;padding-left:28px}
+.stations li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink3);background:var(--panel)}
+.stations a{display:block;padding:7px 0;font-size:15px;line-height:1.35;color:var(--ink2);text-decoration:none}
+.stations a:hover{color:var(--ink)}
+.toc{margin:24px 0 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.toc summary{display:flex;align-items:center;min-height:48px;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";margin-left:auto;font:400 20px/1 var(--sans);color:var(--ink2)}
+.toc[open] summary::after{content:"\2212"}
+.toc .stations{margin:0 0 12px}
+@media (min-width:1000px){.toc{display:none}}
+
+/* The track as a sequence: numbered stations, each a ring (a step, not a state) */
+.track{list-style:none;margin:22px 0 22px;padding:0;position:relative}
+.track::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--hairline)}
+.track > li{position:relative;margin:0 0 28px;padding-left:34px}
+.track > li:last-child{margin-bottom:0}
+.track > li::before{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--panel)}
+.track > li > .plate:first-child{line-height:18px}
+.track h3{margin-top:4px}
+
+/* The ticket: the one light surface, for exactly what you will run */
+.ticket{margin:14px 0 22px;background:var(--ticket);color:var(--tink);border-radius:6px;box-shadow:inset 0 0 0 1px var(--tedge)}
+.ticket pre{margin:0;padding:14px 16px 13px;font:500 15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
+.ticket code{display:block;padding-left:1.5em;text-indent:-1.5em;font:inherit;color:inherit;-webkit-user-select:all;user-select:all}
+.ticket figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;padding:8px 16px 9px;border-top:1.5px dashed var(--trule);font-size:12px;line-height:1.4;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--tink2)}
+.ticket figcaption::before{content:"";position:absolute;left:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--panel)}
+.ticket + p{margin-top:-8px}
+/* Stub tickets: a command and nothing else, beside what it does */
+.cmds{margin:18px 0 0}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;padding:18px 0 6px;border-top:1px solid var(--hairline)}
+.cmd:last-child{border-bottom:1px solid var(--hairline)}
+@media (min-width:720px){.cmd{grid-template-columns:280px minmax(0,1fr);column-gap:24px;align-items:start}}
+.ticket.stub{position:relative;margin:0 0 6px;width:fit-content;max-width:100%}
+.ticket.stub pre{padding:10px 16px 10px 20px;font-size:14px}
+.ticket.stub::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:var(--panel)}
+
+/* Lamps: colour, arm and word together, never colour alone. CLEAR arm up, CAUTION 45 degrees, STOP level, DARK a ring */
+.aspect{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px;min-height:22px}
+.aspect b{font-weight:600}
+.lamp{position:relative;display:inline-block;flex:none;width:14px;height:14px;margin-right:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--c,var(--ink2))}
+.lamp::after{content:"";position:absolute;left:7px;top:6px;width:15px;height:2px;transform-origin:0 50%;transform:rotate(var(--arm,0deg));border-radius:0 1px 1px 0;background:linear-gradient(90deg,transparent 7px,var(--c,var(--ink2)) 7px)}
+.is-stop{--c:var(--stop);--arm:0deg}
+.is-caution{--c:var(--caution);--arm:-45deg}
+.is-clear{--c:var(--clear);--arm:-90deg}
+.aspect.is-stop b,.aspect.is-caution b,.aspect.is-clear b{color:var(--c)}
+.aspect.is-dark .lamp{background:none;box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.aspect.is-dark .lamp::after{display:none}
+.aspect.is-dark b{color:var(--ink2)}
+
+/* Rows: troubleshooting states, families, definitions */
+.row{padding:22px 0 10px;border-top:1px solid var(--hairline)}
+.row:last-of-type{border-bottom:1px solid var(--hairline)}
+.row h3{margin:10px 0 8px}
+.row .aspect + h3{margin-top:10px}
+.family-head{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:2px}
+.family-head h3{margin:0}
+.family-head .plate{margin-left:auto;color:var(--ink3)}
+.glyph{display:block;flex:none;width:28px;height:28px;filter:var(--glyph)}
+.facts{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px}
+.facts dt{padding-top:3px;font-size:12.5px;line-height:1.35;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--ink3)}
+.facts dd{margin:0 0 10px}
+@media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:12px}}
+.holds{margin:16px 0 8px;padding:0;list-style:none}
+.holds li{padding:12px 0;margin:0;border-top:1px solid var(--hairline)}
+.holds li:last-child{border-bottom:1px solid var(--hairline)}
+.holds strong{display:block}
+
+/* Footer */
+.foot{border-top:1px solid var(--hairline);padding:24px 0 40px;font-size:15px;color:var(--ink3)}
+.foot nav{display:flex;flex-wrap:wrap;column-gap:20px;margin:6px 0 10px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.foot p{margin:0 0 6px}
+@media print{.bar,.hero figure,.rail,.toc{display:none}body,.night{background:#fff;color:#000}h1,h2,h3{color:#000}.ticket{box-shadow:inset 0 0 0 1px #999}}
+/* shared:end */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="night">
+  <div class="frame">
+    <div class="bar">
+      <a class="brand" href="../"><img src="../img/icon-64.png" alt="" width="30" height="30">Signalman</a>
+      <nav class="pages" aria-label="Signalman pages">
+        <a href="../">Support</a>
+        <a href="../install/">Install</a>
+        <a href="./" aria-current="page">Privacy</a>
+        <a href="../security/">Security</a>
+      </nav>
+    </div>
+    <div class="hero side">
+      <figure><img class="focus-lamp" src="../img/lamp-dark.jpg" width="933" height="960" alt=""></figure>
+      <div class="intro">
+        <p class="plate">Privacy policy</p>
+        <h1>What Signalman can see, and what it cannot.</h1>
+        <p class="lede">Your requests, commands and sessions travel between your iPhone and your own machine, sealed with keys only those two hold. Nobody in between can read them, and that includes us.</p>
+        <p class="note updated">Last updated 4 December 2026.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="frame page">
+<main id="main">
+  <details class="toc">
+    <summary class="plate">On this page</summary>
+    <ol class="stations">
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#phone">On your iPhone</a></li>
+      <li><a href="#machine">On your machine</a></li>
+      <li><a href="#relay">What the relay holds</a></li>
+      <li><a href="#apple">Apple's push service</a></li>
+      <li><a href="#purchases">Purchases</a></li>
+      <li><a href="#statistics">Usage statistics</a></li>
+      <li><a href="#review">The rehearsal and the review line</a></li>
+      <li><a href="#notifications">Notifications</a></li>
+      <li><a href="#never">What we never do</a></li>
+      <li><a href="#deleting">Keeping and deleting</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes and contact</a></li>
+    </ol>
+  </details>
+
+  <section id="short" aria-labelledby="short-h">
+    <p class="plate">01</p>
+    <h2 id="short-h">The short version</h2>
+    <p>Signalman is made by MAKS Yazılım ve Teknoloji (“we”). It has three parts: the iPhone app, a bridge you install on your own machine, and a relay we run that carries sealed messages between them when they are not on the same network.</p>
+    <ul>
+      <li>There are no accounts. Your phone and your machine know each other by keys made on each of them and exchanged in person when you pair.</li>
+      <li>Requests, commands, answers and session text are encrypted end to end between your iPhone and your machine. The relay and Apple carry them and cannot read them.</li>
+      <li>The relay keeps your iPhone's push token, which machine may use it, and a few short-lived counters. It keeps no request, no answer and no log.</li>
+      <li>The app records anonymous usage statistics. They never contain anything from your agents or your machines.</li>
+      <li>No advertising, no sale of data, no tracking across other apps or websites.</li>
+    </ul>
+  </section>
+
+  <section id="phone" aria-labelledby="phone-h">
+    <p class="plate">02</p>
+    <h2 id="phone-h">On your iPhone</h2>
+    <p>Signalman keeps on your iPhone what your machines send it (requests, lines, sessions and their recent history) and your settings. Its keys are kept in the iPhone's Keychain and, where the phone has one, its Secure Enclave, marked for this device only: they are not in backups and never move to another phone. Unpairing a machine in Settings deletes that machine's keys from this iPhone; deleting the app removes the requests and settings it stored.</p>
+    <p>What it asks to use, and why:</p>
+    <ul>
+      <li><strong>Camera:</strong> only to scan the pairing code the bridge shows. No picture is kept or sent.</li>
+      <li><strong>Local network:</strong> to find your bridge on the same network and talk to it directly, without the relay.</li>
+      <li><strong>Microphone and speech recognition:</strong> when you dictate a message to an agent. Recognition runs on the iPhone only; the audio is not sent anywhere, and the words go to your machine sealed like everything else.</li>
+      <li><strong>Face ID:</strong> before an allow, when you choose so. iOS does the check and tells Signalman only whether it passed.</li>
+      <li><strong>Photos and files you attach</strong> to a message, and what you share to a line from another app, go sealed to your machine and the agent you chose, and nowhere else.</li>
+    </ul>
+  </section>
+
+  <section id="machine" aria-labelledby="machine-h">
+    <p class="plate">03</p>
+    <h2 id="machine-h">On your machine</h2>
+    <p>The bridge keeps its state in <code class="nb">~/.signalman</code>, a folder only your user can open: its keys, the phones you paired, held requests, a journal for catching up after a gap, and an audit log of answers, which records ids, option kinds and outcomes and never what a request contained. An n8n API key you add is stored there too, readable only by you.</p>
+    <p>Your agents' own credentials stay in the agents' own configuration. The bridge uses them on your machine to reach the agents and never sends them anywhere. We never receive anything from <code class="nb">~/.signalman</code>.</p>
+  </section>
+
+  <section id="relay" aria-labelledby="relay-h">
+    <p class="plate">04</p>
+    <h2 id="relay-h">What the relay holds</h2>
+    <p>The relay is a small service we run on Cloudflare Workers. It forwards sealed messages between a bridge and its phones when they are not on the same network, asks Apple to deliver notifications, serves the bridge's installer and releases, and runs the review line. It holds no key that opens what it carries.</p>
+    <ul class="holds">
+      <li><strong>Your iPhone's push token</strong>With its environment, the kind of notification it is for (alerts, Live Activities, widgets), the id of the one machine allowed to use it, and when it was registered and last used. Your phone registers a token for a machine only with a grant that machine signed for it, and one token serves at most eight machines.</li>
+      <li><strong>Routing identifiers</strong>Each machine's bridge id, which is a hash of its public key, and the connection numbers of the phones connected to it while their connections are open.</li>
+      <li><strong>Rate counters</strong>Per network address (an IPv4 address, or an IPv6 /64), named by a keyed hash of the address (HMAC-SHA256 under a secret that never leaves the relay), holding a start time and a count. Each erases itself when its window ends: one minute for answers and pairing, one hour for push registrations. Each machine's record also counts its own pushes and posts within the current minute, to hold it to its limits.</li>
+      <li><strong>Ciphertext while it is carried</strong>Messages between your phone and your machine pass through in memory only and are never written to storage; connection frames and notifications are padded to fixed sizes. An answer sent from the lock screen waits at most 15 seconds for your machine's reply.</li>
+    </ul>
+    <p>It never holds a request, a command, an answer, session text, a machine or agent name, an account, an email address or a log: logging is switched off for the relay. What it can see is metadata: which machine talks to which push token, when, and roughly how much. Cloudflare, which runs it, handles the network connections, including addresses, to deliver them, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+  </section>
+
+  <section id="apple" aria-labelledby="apple-h">
+    <p class="plate">05</p>
+    <h2 id="apple-h">Apple's push service</h2>
+    <p>To reach a locked phone, the relay hands a notification to Apple's push service. Apple sees your iPhone's push token, the time, an encrypted payload, your machine's bridge id (so its notifications are grouped together), and one fixed sentence: “A line is waiting on you.” The same sentence is used for every request, so it says nothing about which. Your iPhone opens the sealed part itself and writes the real notification on the device.</p>
+    <p>A Live Activity update also carries, in the clear, what the system needs to draw and time it: the line's aspect (clear, caution, stop or dark), when it began, and how many requests are held; one that starts an activity also names the machine's bridge id and an opaque line id. Everything else in it is sealed.</p>
+  </section>
+
+  <section id="purchases" aria-labelledby="purchases-h">
+    <p class="plate">06</p>
+    <h2 id="purchases-h">Purchases</h2>
+    <p>Signalman Pro is sold by Apple. Apple takes the payment; we never see your name, email address or payment details.</p>
+    <p>To know whether your plan is active, Signalman uses Adapty. Adapty receives an anonymous profile id it creates, your App Store purchase history for Signalman, the random install id our usage statistics use (so the two can be matched), and the device and app details its kit sends, such as the device model, iOS version, app version, language and region. Collection of the advertising identifier is switched off. Adapty never receives anything from your agents or your machines. See <a href="https://adapty.io/privacy">Adapty's privacy policy</a>.</p>
+  </section>
+
+  <section id="statistics" aria-labelledby="statistics-h">
+    <p class="plate">07</p>
+    <h2 id="statistics-h">Usage statistics</h2>
+    <p>Signalman records anonymous usage events so we can see how the app is used and make it better: for example that the app was opened, which screens were shown, which answers were picked from the fixed lists in onboarding, whether the plans were shown, which plan was chosen, and how a purchase ended. Each event carries a random install id made on your iPhone, the app and iOS versions, the device model, language, region, App Store country and time-zone offset.</p>
+    <p>They are stored in a Google Firebase database that we use for all our apps. They never include a request, a command, an answer, a file, a path, a message, a machine, project or agent's name, anything an agent wrote, a key, or an address of your machines. They are not linked to who you are and are not used for advertising.</p>
+    <p>If you share analytics with app developers in your iPhone's settings, Apple also sends us crash reports and usage figures for Signalman, under Apple's own terms.</p>
+  </section>
+
+  <section id="review" aria-labelledby="review-h">
+    <p class="plate">08</p>
+    <h2 id="review-h">The rehearsal and the review line</h2>
+    <p>The rehearsal runs only on your iPhone: its agent is simulated there, and nothing about it leaves the phone apart from the usage events above.</p>
+    <p>The review line is a scripted demo agent that runs on the relay, for App Review and for anyone who wants to try Signalman without installing the bridge. When you pair with it, it is the other end of the encryption, so it does read what you send it: your answers, and anything you type into it. It is a script, not a person or a model. It keeps your phone's public keys and what you sent only while it runs, keeps no log, and ends within a day, sooner when nobody uses it, deleting its keys and everything it held. Its requests are invented, and nothing runs anywhere.</p>
+  </section>
+
+  <section id="notifications" aria-labelledby="notifications-h">
+    <p class="plate">09</p>
+    <h2 id="notifications-h">Notifications</h2>
+    <p>If you allow them, Signalman shows the requests your machines raise, what happened to an answer (for example “Not delivered. The request is still held.”), notices such as a new phone being paired with one of your machines, a reminder before a free trial ends, and occasional offers for Signalman Pro. Notifications about Signalman Pro are scheduled on your iPhone and never sent through the relay. You can turn any of them off in the iPhone's Settings.</p>
+  </section>
+
+  <section id="never" aria-labelledby="never-h">
+    <p class="plate">10</p>
+    <h2 id="never-h">What we never do</h2>
+    <ul>
+      <li>Show advertising.</li>
+      <li>Sell or rent personal data, or share it for advertising.</li>
+      <li>Track you across other companies' apps or websites, or collect the advertising identifier.</li>
+      <li>Read your requests, commands, answers or sessions. We hold no key that could.</li>
+    </ul>
+  </section>
+
+  <section id="deleting" aria-labelledby="deleting-h">
+    <p class="plate">11</p>
+    <h2 id="deleting-h">Keeping and deleting</h2>
+    <ul>
+      <li><strong>On your iPhone and your machine</strong>, everything is yours to delete: unpair a machine in Settings, revoke a phone on the machine with <code class="nb">signalman devices revoke</code>, or remove the bridge with <code class="nb">signalman uninstall</code>, which asks whether to delete the machine's keys and pairings and, if you say yes, revokes each phone first.</li>
+      <li><strong>Push tokens at the relay.</strong> Revoking a phone at the machine, or unpairing it in the app once the machine hears of it, makes the bridge tell the relay to forget that phone's registrations, and the relay deletes them with the token. A token Apple reports as no longer valid, for example after you delete the app, is deleted at its next use. Any registration a machine has not used for 60 days is deleted.</li>
+      <li><strong>Rate counters</strong> erase themselves after one minute to one hour. <strong>Ciphertext</strong> is never stored.</li>
+      <li><strong>Usage statistics</strong> are kept to compare versions of the app over time. They are tied only to a random install id that we cannot connect to you; deleting the app ends it. Adapty keeps purchase records under its own policy.</li>
+    </ul>
+    <p>Because there are no accounts, we cannot look you up by name or email. To have us delete what the relay holds for one of your machines, email us its bridge id (<code class="nb">signalman status</code> shows it) and we will delete that machine's registrations.</p>
+  </section>
+
+  <section id="children" aria-labelledby="children-h">
+    <p class="plate">12</p>
+    <h2 id="children-h">Children</h2>
+    <p>Signalman is not directed at children under 13 and does not knowingly collect personal information from them.</p>
+  </section>
+
+  <section id="changes" aria-labelledby="changes-h">
+    <p class="plate">13</p>
+    <h2 id="changes-h">Changes and contact</h2>
+    <p>If this policy changes, the new version appears on this page with its date. Questions, or a request to delete: <a href="mailto:makstechnologyglobal@gmail.com?subject=Signalman%20privacy">makstechnologyglobal@gmail.com</a>.</p>
+  </section>
+</main>
+
+<nav class="rail" aria-label="On this page">
+  <p class="plate">On this page</p>
+  <ol class="stations">
+    <li><a href="#short">The short version</a></li>
+    <li><a href="#phone">On your iPhone</a></li>
+    <li><a href="#machine">On your machine</a></li>
+    <li><a href="#relay">What the relay holds</a></li>
+    <li><a href="#apple">Apple's push service</a></li>
+    <li><a href="#purchases">Purchases</a></li>
+    <li><a href="#statistics">Usage statistics</a></li>
+    <li><a href="#review">The rehearsal and the review line</a></li>
+    <li><a href="#notifications">Notifications</a></li>
+    <li><a href="#never">What we never do</a></li>
+    <li><a href="#deleting">Keeping and deleting</a></li>
+    <li><a href="#children">Children</a></li>
+    <li><a href="#changes">Changes and contact</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="foot">
+  <div class="frame">
+    <nav aria-label="Signalman pages">
+      <a href="../">Support</a>
+      <a href="../install/">Install the bridge</a>
+      <a href="./">Privacy policy</a>
+      <a href="../security/">Security</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+    </nav>
+    <p>Questions: <a href="mailto:makstechnologyglobal@gmail.com?subject=Signalman%20privacy">makstechnologyglobal@gmail.com</a></p>
+    <p>Signalman is made by MAKS Yazılım ve Teknoloji.</p>
+  </div>
+</footer>
+</body>
+</html>
