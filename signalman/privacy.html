@@ -138,6 +138,8 @@ main > section:first-of-type{padding-top:40px}
 .ticket{margin:14px 0 22px;background:var(--ticket);color:var(--tink);border-radius:6px;box-shadow:inset 0 0 0 1px var(--tedge)}
 .ticket pre{margin:0;padding:14px 16px 13px;font:500 15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
 .ticket code{display:block;padding-left:1.5em;text-indent:-1.5em;font:inherit;color:inherit;-webkit-user-select:all;user-select:all}
+/* A command breaks only at a space or at the <wbr> after a slash: a host, a hyphenated name or a file name never splits */
+.ticket .seg{white-space:nowrap}
 .ticket figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;padding:8px 16px 9px;border-top:1.5px dashed var(--trule);font-size:12px;line-height:1.4;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--tink2)}
 .ticket figcaption::before{content:"";position:absolute;left:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--panel)}
 .ticket + p{margin-top:-8px}
@@ -273,7 +275,8 @@ main > section:first-of-type{padding-top:40px}
   <section id="relay" aria-labelledby="relay-h">
     <p class="plate">04</p>
     <h2 id="relay-h">What the relay holds</h2>
-    <p>The relay is a small service we run on Cloudflare Workers. It forwards sealed messages between a bridge and its phones when they are not on the same network, asks Apple to deliver notifications, serves the bridge's installer and releases, and runs the review line. It holds no key that opens what it carries.</p>
+    <p>The relay is a small service we run on Cloudflare Workers. It forwards sealed messages between a bridge and its phones when they are not on the same network, asks Apple to deliver notifications, keeps a second copy of the bridge's installer and releases, and runs the review line. It holds no key that opens what it carries.</p>
+    <p>The bridge's installer and releases are served first from this site, which is hosted on GitHub Pages. When your machine fetches them, GitHub receives what any web server receives: the machine's network address and the request. Nothing about your requests, your agents or your phone is in it.</p>
     <ul class="holds">
       <li><strong>Your iPhone's push token</strong>With its environment, the kind of notification it is for (alerts, Live Activities, widgets), the id of the one machine allowed to use it, and when it was registered and last used. Your phone registers a token for a machine only with a grant that machine signed for it, and one token serves at most eight machines.</li>
       <li><strong>Routing identifiers</strong>Each machine's bridge id, which is a hash of its public key, and the connection numbers of the phones connected to it while their connections are open.</li>

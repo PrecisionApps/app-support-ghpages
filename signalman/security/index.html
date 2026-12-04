@@ -138,6 +138,8 @@ main > section:first-of-type{padding-top:40px}
 .ticket{margin:14px 0 22px;background:var(--ticket);color:var(--tink);border-radius:6px;box-shadow:inset 0 0 0 1px var(--tedge)}
 .ticket pre{margin:0;padding:14px 16px 13px;font:500 15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
 .ticket code{display:block;padding-left:1.5em;text-indent:-1.5em;font:inherit;color:inherit;-webkit-user-select:all;user-select:all}
+/* A command breaks only at a space or at the <wbr> after a slash: a host, a hyphenated name or a file name never splits */
+.ticket .seg{white-space:nowrap}
 .ticket figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;padding:8px 16px 9px;border-top:1.5px dashed var(--trule);font-size:12px;line-height:1.4;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--tink2)}
 .ticket figcaption::before{content:"";position:absolute;left:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--panel)}
 .ticket + p{margin-top:-8px}

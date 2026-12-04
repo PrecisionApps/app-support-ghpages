@@ -1,12 +1,14 @@
 #!/bin/sh
 # The Signalman bridge installer.
 #
-#   curl -fsSL https://signalman-relay.kaanyildiz-iosdev.workers.dev/install.sh | sh
+#   curl -fsSL https://precisionapps.github.io/app-support-ghpages/signalman/install.sh | sh
 #
 # What it does, in this order, and nothing else:
-#   1. reads the release manifest (releases/latest.json) from the address this script came from, and checks its
-#      signature against the Signalman release key written below (RELEASE_KEYS) with openssl (or, where there is no
-#      openssl, with a Node already on this machine); without a valid signature it stops, having installed nothing;
+#   1. reads the release manifest (releases/latest.json) from Signalman's support pages (DEFAULT_ORIGIN below) or, when
+#      they cannot be reached or do not answer 200, from Signalman's relay (FALLBACK_ORIGIN), which serves the same
+#      signed files, and says which it used; then checks its signature against the Signalman release key written below
+#      (RELEASE_KEYS) with openssl (or, where there is no openssl, with a Node already on this machine), the same check
+#      whichever answered; without a valid signature it stops, having installed nothing;
 #      it also refuses a release older than the one installed here, or older than one this machine has already seen;
 #   2. uses Node 22 or newer if this machine has one; otherwise downloads Node from nodejs.org into
 #      ~/.signalman/runtime and checks it against nodejs.org's SHASUMS256.txt (a Node you have is never touched);
@@ -18,7 +20,7 @@
 # No sudo. Nothing outside ~/.signalman, ~/.local/bin and the one service file. Running it again updates in place and
 # keeps your keys and pairings. `signalman update` does the same later, checking the same signature.
 #
-# What this cannot check: this script itself. It comes from the same address as the release, so read it before you
+# What this cannot check: this script itself. It comes from the same addresses as the release, so read it before you
 # run it (curl -fsSL <address>/install.sh | less), or compare its SHA-256 with the one in the bridge's README.
 #
 # Options, after `sh -s --`:
@@ -26,14 +28,16 @@
 #   --allow-downgrade  install even when the release is older than the one installed here
 #   --no-verify        do NOT check the manifest's signature (whoever controls the address then chooses the code)
 #   anything else      is passed to `signalman install` (for example --port 47601, --listen lan)
-# Environment: SIGNALMAN_HOME (default ~/.signalman), SIGNALMAN_ORIGIN (where releases come from),
-#   SIGNALMAN_NODE_DIST (a mirror of https://nodejs.org/dist).
+# Environment: SIGNALMAN_HOME (default ~/.signalman), SIGNALMAN_ORIGIN (where releases come from: one address, or
+#   several separated by spaces, tried in that order; it replaces both defaults), SIGNALMAN_NODE_DIST (a mirror of
+#   https://nodejs.org/dist).
 #
 # Licence of the bridge: FSL-1.1-MIT. This script reads the same way it runs: everything is in main() below.
 
 set -eu
 
-DEFAULT_ORIGIN=https://signalman-relay.kaanyildiz-iosdev.workers.dev
+DEFAULT_ORIGIN=https://precisionapps.github.io/app-support-ghpages/signalman   # Signalman's support pages
+FALLBACK_ORIGIN=https://signalman-relay.kaanyildiz-iosdev.workers.dev          # Signalman's relay, the second door
 NODE_LINE=24          # the Node release line fetched when none is found (Long Term Support)
 # The Signalman release keys this script believes (P-256, SubjectPublicKeyInfo in base64, separated by spaces); the
 # same keys as RELEASE_KEYS in lib/release.mjs. SHA-256 of the first: e03cdeb6e212b10a0ed76cfbcebfeed4971bbf59b543b40c84cfabb260d19b49
@@ -49,9 +53,11 @@ die() {
 }
 has() { command -v "$1" >/dev/null 2>&1; }
 
-fetch() {   # <url> <file>
-  if has curl; then curl -fsSL --retry 2 --connect-timeout 20 -o "$2" "$1"
-  elif has wget; then wget -q -O "$2" "$1"
+fetch() {   # <url> <file> [quick]; quick: one try, 10 s to connect (an address with another one after it)
+  if has curl; then
+    if [ "${3:-}" = quick ]; then curl -fsSL --connect-timeout 10 -o "$2" "$1"; else curl -fsSL --retry 2 --connect-timeout 20 -o "$2" "$1"; fi
+  elif has wget; then
+    if [ "${3:-}" = quick ]; then wget -q -t 1 -T 10 -O "$2" "$1"; else wget -q -O "$2" "$1"; fi
   else die "neither curl nor wget is here, and one of them is needed to download. Nothing was installed."
   fi
 }
@@ -154,6 +160,7 @@ usage() {
   say "  sh -s -- --allow-downgrade  install even a release older than the one installed here"
   say "  sh -s -- --no-verify        skip the release signature check (whoever controls the address chooses the code)"
   say "  sh -s -- <options>          anything else goes to 'signalman install' (for example --port 47601)"
+  say "Releases come from $DEFAULT_ORIGIN, or from $FALLBACK_ORIGIN when that cannot be read."
   say "Environment: SIGNALMAN_HOME, SIGNALMAN_ORIGIN, SIGNALMAN_NODE_DIST. The script's own comments say what it does."
 }
 
@@ -177,8 +184,9 @@ main() {
   done
 
   [ -n "${HOME:-}" ] || die "HOME is not set, so there is nowhere to install. Nothing was installed."
-  ORIGIN=${SIGNALMAN_ORIGIN:-$DEFAULT_ORIGIN}
-  ORIGIN=${ORIGIN%/}
+  # Where releases come from, tried in order: the support pages, then the relay (or what SIGNALMAN_ORIGIN names).
+  ORIGINS=${SIGNALMAN_ORIGIN:-"$DEFAULT_ORIGIN $FALLBACK_ORIGIN"}
+  ORIGIN=
   SM_HOME=${SIGNALMAN_HOME:-$HOME/.signalman}
   case $SM_HOME in /*) ;; *) SM_HOME=$(pwd)/$SM_HOME ;; esac
   BIN_DIR=$HOME/.local/bin
@@ -213,7 +221,27 @@ main() {
 
   # ---- What will be installed --------------------------------------------------------------------------------
   MANIFEST=$TMP_DIR/latest.json
-  fetch "$ORIGIN/releases/latest.json" "$MANIFEST" || die "could not read $ORIGIN/releases/latest.json. Check this machine's connection. Nothing was installed."
+  # The first address that answers 200 is used; one that cannot be reached, or answers otherwise, is passed over and
+  # said. Whichever answers, its manifest goes through the same signature check below.
+  set -f
+  COUNT=0
+  for o in $ORIGINS; do COUNT=$((COUNT + 1)); done
+  [ "$COUNT" -gt 0 ] || die "SIGNALMAN_ORIGIN names no address. Nothing was installed."
+  FIRST_ORIGIN=
+  SKIPPED=
+  k=0
+  for o in $ORIGINS; do
+    k=$((k + 1))
+    o=${o%/}
+    [ -n "$FIRST_ORIGIN" ] || FIRST_ORIGIN=$o
+    if [ "$k" -lt "$COUNT" ]; then speed=quick; else speed=; fi
+    if fetch "$o/releases/latest.json" "$MANIFEST" $speed; then ORIGIN=$o; break; fi
+    SKIPPED="$SKIPPED${SKIPPED:+ and }$o"
+    if [ "$k" -lt "$COUNT" ]; then say "Could not read $o/releases/latest.json; trying the next release address."; fi
+  done
+  set +f
+  [ -n "$ORIGIN" ] || die "could not read releases/latest.json from $SKIPPED. Check this machine's connection. Nothing was installed."
+  if [ -n "$SKIPPED" ]; then say "Using $ORIGIN: $SKIPPED could not be read. The release signature is checked the same way."; fi
   VERSION=$(field "$MANIFEST" version)
   FILE=$(field "$MANIFEST" file)
   SHA=$(field "$MANIFEST" sha256)
@@ -399,7 +427,7 @@ main() {
     say "node=$(shq "$SM_HOME/runtime/current/bin/node")"
     say "[ -x \"\$node\" ] || node=$(shq "$NODE")"
     say '[ -x "$node" ] || node=$(command -v node 2>/dev/null) || true'
-    say "[ -n \"\$node\" ] || { echo 'signalman: there is no Node to run it with. Run the installer again: curl -fsSL $ORIGIN/install.sh | sh' >&2; exit 1; }"
+    say "[ -n \"\$node\" ] || { echo 'signalman: there is no Node to run it with. Run the installer again: curl -fsSL $FIRST_ORIGIN/install.sh | sh' >&2; exit 1; }"
     say "exec \"\$node\" $(shq "$SM_HOME/current/bin/signalman.mjs") \"\$@\""
   } > "$TMP_DIR/launcher"
   chmod 755 "$TMP_DIR/launcher"

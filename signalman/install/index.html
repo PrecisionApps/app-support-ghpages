@@ -138,6 +138,8 @@ main > section:first-of-type{padding-top:40px}
 .ticket{margin:14px 0 22px;background:var(--ticket);color:var(--tink);border-radius:6px;box-shadow:inset 0 0 0 1px var(--tedge)}
 .ticket pre{margin:0;padding:14px 16px 13px;font:500 15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
 .ticket code{display:block;padding-left:1.5em;text-indent:-1.5em;font:inherit;color:inherit;-webkit-user-select:all;user-select:all}
+/* A command breaks only at a space or at the <wbr> after a slash: a host, a hyphenated name or a file name never splits */
+.ticket .seg{white-space:nowrap}
 .ticket figcaption{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px;padding:8px 16px 9px;border-top:1.5px dashed var(--trule);font-size:12px;line-height:1.4;font-weight:600;font-stretch:condensed;letter-spacing:.075em;text-transform:uppercase;color:var(--tink2)}
 .ticket figcaption::before{content:"";position:absolute;left:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--panel)}
 .ticket + p{margin-top:-8px}
@@ -235,7 +237,7 @@ main > section:first-of-type{padding-top:40px}
     <h2 id="install-h">Install</h2>
     <p>On a Mac or a Linux machine, open a terminal as the user your agents run as, and run:</p>
     <figure class="ticket">
-      <pre><code>curl -fsSL https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>install.sh | sh</code></pre>
+      <pre><code>curl -fsSL https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr><span class="seg">install.sh</span> | sh</code></pre>
       <figcaption><span>No. 01 · Install</span><span>Run on the machine</span></figcaption>
     </figure>
     <p>It says what it will do before it does it, sets the bridge up, lists the agents it found and what Signalman can do with each, and ends on a QR code. Scan it with Signalman, check that your phone and the terminal show the same six digits, and type <code class="nb">y</code>. The <a href="../#start">support page</a> walks through pairing and your first request. To pair another phone later:</p>
@@ -247,24 +249,24 @@ main > section:first-of-type{padding-top:40px}
     <h3>Read it before you run it</h3>
     <p>The installer is a plain shell script whose comments say what it does. To read it first, save it, open it, and run it from the file:</p>
     <figure class="ticket">
-      <pre><code>curl -fsSL https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>install.sh -o signalman-install.sh</code><code>less signalman-install.sh</code><code>sh signalman-install.sh</code></pre>
+      <pre><code>curl -fsSL https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr><span class="seg">install.sh</span> -o <span class="seg">signalman-install.sh</span></code><code>less <span class="seg">signalman-install.sh</span></code><code>sh <span class="seg">signalman-install.sh</span></code></pre>
       <figcaption><span>No. 03 · Read first</span><span>Run on the machine</span></figcaption>
     </figure>
     <p>Add <code class="nb">--no-service</code> after the file name to install the program without the service, and run it yourself with <code class="nb">signalman start</code>.</p>
-    <h3>If that address does not answer</h3>
-    <p>Some networks block the relay's address. The same installer and the same signed release are kept on this site. This line takes both from here:</p>
+    <h3>If this site does not answer</h3>
+    <p>The installer reads the release from this site first. When it cannot reach this site, or gets no proper answer from it, it takes the same signed release from Signalman's relay and says so. The signature is checked the same way, so neither address can substitute a release. On a network that blocks this site, take the installer itself from the relay:</p>
     <figure class="ticket">
-      <pre><code>curl -fsSL https://<wbr>precisionapps.<wbr>github.io/<wbr>app-support-ghpages/<wbr>signalman/<wbr>bridge/<wbr>install.sh | SIGNALMAN_ORIGIN=https://<wbr>precisionapps.<wbr>github.io/<wbr>app-support-ghpages/<wbr>signalman/<wbr>bridge sh</code></pre>
+      <pre><code>curl -fsSL https://<wbr><span class="seg">signalman-relay.</span><wbr><span class="seg">kaanyildiz-iosdev.</span><wbr><span class="seg">workers.dev/</span><wbr><span class="seg">install.sh</span> | sh</code></pre>
       <figcaption><span>No. 04 · Second door</span><span>Run on the machine</span></figcaption>
     </figure>
-    <p>On such a network the phone reaches the bridge only on the same network or tailnet as the machine, because the relay is also what carries answers from elsewhere.</p>
+    <p>If a network blocks the relay instead, the install still works from here, but the phone then reaches the bridge only on the same network or tailnet as the machine, because the relay is also what carries answers from elsewhere.</p>
   </section>
 
   <section id="steps" aria-labelledby="steps-h">
     <p class="plate">02</p>
     <h2 id="steps-h">What the installer does</h2>
     <ol class="track">
-      <li><p class="plate">Step 1</p><p>Reads the release manifest from the address it came from, and checks the machine: macOS or Linux, on an Intel or Arm processor. It never asks for <code class="nb">sudo</code>.</p></li>
+      <li><p class="plate">Step 1</p><p>Reads the release manifest from this site, or from Signalman's relay when this site cannot be reached, says which, and checks the manifest's signature. Then it checks the machine: macOS or Linux, on an Intel or Arm processor. It never asks for <code class="nb">sudo</code>.</p></li>
       <li><p class="plate">Step 2</p><p>Uses Node 22 or newer if the machine has one. If not, it downloads the current long-term Node from nodejs.org into <code class="nb">~/.signalman/runtime</code> and checks it against nodejs.org's own SHA-256 list. A Node you have is never touched.</p></li>
       <li><p class="plate">Step 3</p><p>Downloads the bridge archive and checks its SHA-256 and size against the manifest before it unpacks anything. If a check fails, nothing is installed.</p></li>
       <li><p class="plate">Step 4</p><p>Puts the bridge in <code class="nb">~/.signalman/versions</code>, under its version number, and points <code class="nb">~/.signalman/current</code> at it. The version before stays beside it, so <code class="nb">signalman update --rollback</code> can go back.</p></li>
@@ -374,9 +376,9 @@ main > section:first-of-type{padding-top:40px}
       <li><code class="nb">lib/adapters/</code>: one adapter for each agent family.</li>
     </ul>
     <p>Once installed, the same files are in <code class="nb">~/.signalman/current</code>. To read a release without installing it, fetch the manifest; its <code class="nb">file</code> and <code class="nb">sha256</code> fields name the archive and its SHA-256:</p>
-    <figure class="ticket"><pre><code>curl -fsSL https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>releases/<wbr>latest.json</code></pre><figcaption><span>The release manifest</span><span>Run anywhere</span></figcaption></figure>
-    <p>Then download that archive from the same place and unpack it. For release 1.0.1:</p>
-    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>releases/<wbr>signalman-bridge-1.0.1.tar.gz</code><code>tar -xzf signalman-bridge-1.0.1.tar.gz</code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
+    <figure class="ticket"><pre><code>curl -fsSL https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr>releases/<wbr><span class="seg">latest.json</span></code></pre><figcaption><span>The release manifest</span><span>Run anywhere</span></figcaption></figure>
+    <p>Then download that archive from the same place and unpack it. For release 1.0.2:</p>
+    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr>releases/<wbr><span class="seg">signalman-bridge-1.0.2.tar.gz</span></code><code>tar -xzf <span class="seg">signalman-bridge-1.0.2.tar.gz</span></code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
     <p>The folder holds <code class="nb">bin</code>, <code class="nb">lib</code>, <code class="nb">package.json</code>, a README and the LICENSE.</p>
     <h3>Licence</h3>
     <p>FSL-1.1-MIT, the Functional Source License with MIT as its future licence. You may read, run, change and share the bridge for any purpose except a product that competes with Signalman. Two years after each release is published, that release is also yours under the MIT licence.</p>
@@ -387,10 +389,12 @@ main > section:first-of-type{padding-top:40px}
     <h2 id="verify-h">Check a release</h2>
     <p>The manifest names one archive with its SHA-256, size and minimum Node, and is signed with Signalman's release key (ECDSA P-256 with SHA-256). The installer checks the manifest's signature against that key with <code class="nb">openssl</code>, then the archive's SHA-256 and size against the manifest, before it unpacks anything; where no <code class="nb">openssl</code> is found it stops and says so. <code class="nb">signalman update</code> checks the same signature against the release keys built into the bridge, shows the version, date and size and asks before it changes anything, never updates by itself, and never moves to an older release than the one installed. The install script itself comes from the address you fetch it from, which is why reading it first is offered above.</p>
     <p>To check an archive yourself, compare its SHA-256 with the manifest's <code class="nb">sha256</code>:</p>
-    <figure class="ticket"><pre><code>shasum -a 256 signalman-bridge-1.0.1.tar.gz</code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
-    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.1.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
+    <figure class="ticket"><pre><code>shasum -a 256 <span class="seg">signalman-bridge-1.0.2.tar.gz</span></code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
+    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.2.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
     <p class="key"><code>BFs5u3J5qp170QpRVGuIKN3aOARSoDwn4VYBPLQVmuixRIpsKRi4gg29CMWVGRLiC3wnyuPuUjpYWYHtfY_QbfU</code></p>
-    <p>Releases are served only from Signalman's relay, the same address the install command uses.</p>
+    <p>The install script of release 1.0.2, saved as above, has this SHA-256 (<code class="nb">shasum -a 256 signalman-install.sh</code>):</p>
+    <p class="key"><code>47b584efda7769d5533cdc1654a1327c95a23821efcdc1a0a5be0b139ceb7f63</code></p>
+    <p>Releases are served from this site, the address the install command uses, and from Signalman's relay, the second door. Both hold the same signed files, and every check above is the same whichever answers, so neither address can substitute a release.</p>
   </section>
 </main>
 
