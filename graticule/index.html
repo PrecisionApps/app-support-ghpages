@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graticule · Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help and contact for Graticule, the GIS and map studio for iPad: open, edit, analyse and print your own map files.">
+<style>
+  :root { --bg:#EEF0EC; --surface:#F8F9F6; --ink:#151B20; --muted:#4A545E; --faint:#626C76; --anchor:#1F4E79; --line:#D5D9D2; --accent:#C8401F; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101418; --surface:#171D23; --ink:#E8ECEF; --muted:#A9B3BC; --faint:#8591A0; --anchor:#7FB2E0; --line:#2A323A; --accent:#F26B4E; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { margin-bottom: 32px; }
+  .mark { width: 52px; height: 52px; display: block; margin-bottom: 20px; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--anchor); }
+  h1 { font-family: 'New York', 'Iowan Old Style', Palatino, Georgia, serif; font-size: 2.1rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
+  .lede { color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 28px 0 6px; }
+  p, li { color: var(--muted); margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--anchor); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sheet { background: var(--surface); border-radius: 4px; padding: 8px 24px 24px; border: 1px solid var(--line); }
+  .updated { color: var(--faint); font-size: 0.85rem; margin-top: 24px; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.85rem; }
+  footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="mark" viewBox="0 0 52 52" role="img" aria-label="A graticule: meridians and parallels on a globe"><rect x="2" y="2" width="48" height="48" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="26" cy="26" r="18" fill="none" stroke="var(--ink)" stroke-width="2"/><ellipse cx="26" cy="26" rx="8" ry="18" fill="none" stroke="var(--anchor)" stroke-width="1.5"/><path d="M8 26 H44 M11 17 H41 M11 35 H41 M26 8 V44" fill="none" stroke="var(--anchor)" stroke-width="1.5"/><circle cx="31" cy="20" r="2.6" fill="var(--accent)"/></svg>
+      <p class="eyebrow">Graticule · Support</p>
+      <h1>Your own map files, open and working on iPad.</h1>
+      <p class="lede">A file that will not open, a layer that looks wrong, a question about a plan: write to <a href="mailto:makstechnologyglobal@gmail.com?subject=Graticule">makstechnologyglobal@gmail.com</a>. We read everything.</p>
+    </header>
+    <div class="sheet">
+      <h2>What opens</h2>
+      <p>Shapefile, GeoPackage, GeoJSON, KML and KMZ, GPX, CSV with coordinates, DXF, GML, MapInfo, GeoTIFF and Cloud Optimized GeoTIFF, MBTiles and PMTiles, and QGIS projects (.qgs and .qgz). Open them from Files, drop them on a map, or add them with the + button.</p>
+      <h2>My Shapefile does not open</h2>
+      <p>A Shapefile is several files that belong together: the .shp, .shx and .dbf at least, and usually a .prj. Select them together in Files, or choose the folder that holds them. A Shapefile without its .prj opens once you say which coordinate system it is in; the layer's row says so and offers the list.</p>
+      <h2>A layer says "Source not found"</h2>
+      <p>The map points at files where they lie. If a file was moved or renamed, open the layer's properties and choose "Locate the file". To send a map to someone, use More → "Collect files into the map" first: every file it reads is copied into the map, which then travels as one file.</p>
+      <h2>QGIS projects</h2>
+      <p>Graticule reads the layers, their order and groups, the coordinate system, single, categorized, graduated and rule-based styles, labels, filters and scale limits. Before the map is made it lists, layer by layer, what carries over and what does not. A QGIS project only names its data files: choose the folder that holds the project and its data when it asks. Print layouts in a QGIS project are not brought in; lay the sheet out again in Graticule.</p>
+      <h2>Printing at an exact scale</h2>
+      <p>Print layouts put the map on A5 to A0, Letter to Arch E, at the scale you type, with a legend, scale bar, north arrow, grid or graticule and a title block. A PDF exported from a layout carries where its map lies on the Earth, so GIS and field apps can place it, and Graticule places it again when you add it to a map.</p>
+      <h2>Base maps without a connection</h2>
+      <p>OpenFreeMap streets and the U.S. Geological Survey's topographic maps can be stored for an area before you lose signal (More → Stored maps). Imagery whose provider does not allow storing is shown online only. Your own MBTiles and PMTiles always work offline.</p>
+      <h2>Graticule Pro</h2>
+      <p>Opening, viewing, measuring, identifying, finding a place and reading the attribute table of any file are free without limit. Pro adds saving edits into files, styles by class and rule, analysis, print layouts and every export. Plans and prices are shown in the app before you buy. Manage or cancel in Settings → your name → Subscriptions; if you bought on another device, use Restore purchases in Graticule's Settings.</p>
+      <h2>Keyboard</h2>
+      <p>With a keyboard attached, hold ⌘ to see the shortcuts: find a place, bookmarks, zoom, the attribute table, layouts and more.</p>
+    </div>
+    <footer>
+      <p>© 2026 MAKS Yazılım ve Teknoloji. All rights reserved.</p>
+      <p><a href="./">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+      <p>World base map: Natural Earth (public domain). Sample: U.S. Geological Survey and National Park Service data. Online base maps are credited on the map by their providers. Graticule is a map-making tool, not a navigation or safety device, and is not affiliated with QGIS, Esri, Apple Inc. or any map provider.</p>
+    </footer>
+  </div>
+</body>
+</html>
