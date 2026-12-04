@@ -375,8 +375,8 @@ main > section:first-of-type{padding-top:40px}
     </ul>
     <p>Once installed, the same files are in <code class="nb">~/.signalman/current</code>. To read a release without installing it, fetch the manifest; its <code class="nb">file</code> and <code class="nb">sha256</code> fields name the archive and its SHA-256:</p>
     <figure class="ticket"><pre><code>curl -fsSL https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>releases/<wbr>latest.json</code></pre><figcaption><span>The release manifest</span><span>Run anywhere</span></figcaption></figure>
-    <p>Then download that archive from the same place and unpack it. For release 1.0.0:</p>
-    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>releases/<wbr>signalman-bridge-1.0.0.tar.gz</code><code>tar -xzf signalman-bridge-1.0.0.tar.gz</code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
+    <p>Then download that archive from the same place and unpack it. For release 1.0.1:</p>
+    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr>signalman-relay.<wbr>kaanyildiz-iosdev.<wbr>workers.dev/<wbr>releases/<wbr>signalman-bridge-1.0.1.tar.gz</code><code>tar -xzf signalman-bridge-1.0.1.tar.gz</code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
     <p>The folder holds <code class="nb">bin</code>, <code class="nb">lib</code>, <code class="nb">package.json</code>, a README and the LICENSE.</p>
     <h3>Licence</h3>
     <p>FSL-1.1-MIT, the Functional Source License with MIT as its future licence. You may read, run, change and share the bridge for any purpose except a product that competes with Signalman. Two years after each release is published, that release is also yours under the MIT licence.</p>
@@ -385,10 +385,10 @@ main > section:first-of-type{padding-top:40px}
   <section id="verify" aria-labelledby="verify-h">
     <p class="plate">08</p>
     <h2 id="verify-h">Check a release</h2>
-    <p>The manifest names one archive with its SHA-256, size and minimum Node, and is signed with Signalman's release key (ECDSA P-256 with SHA-256). The installer checks the archive's SHA-256 and size against the manifest before it unpacks anything. <code class="nb">signalman update</code> also checks the manifest's signature against the release key built into the bridge, and never moves to an older version than the one installed.</p>
+    <p>The manifest names one archive with its SHA-256, size and minimum Node, and is signed with Signalman's release key (ECDSA P-256 with SHA-256). The installer checks the manifest's signature against that key with <code class="nb">openssl</code>, then the archive's SHA-256 and size against the manifest, before it unpacks anything; where no <code class="nb">openssl</code> is found it stops and says so. <code class="nb">signalman update</code> checks the same signature against the release keys built into the bridge, shows the version, date and size and asks before it changes anything, never updates by itself, and never moves to an older release than the one installed. The install script itself comes from the address you fetch it from, which is why reading it first is offered above.</p>
     <p>To check an archive yourself, compare its SHA-256 with the manifest's <code class="nb">sha256</code>:</p>
-    <figure class="ticket"><pre><code>shasum -a 256 signalman-bridge-1.0.0.tar.gz</code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
-    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.0.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
+    <figure class="ticket"><pre><code>shasum -a 256 signalman-bridge-1.0.1.tar.gz</code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
+    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.1.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
     <p class="key"><code>BFs5u3J5qp170QpRVGuIKN3aOARSoDwn4VYBPLQVmuixRIpsKRi4gg29CMWVGRLiC3wnyuPuUjpYWYHtfY_QbfU</code></p>
     <p>Releases are served only from Signalman's relay, the same address the install command uses.</p>
   </section>

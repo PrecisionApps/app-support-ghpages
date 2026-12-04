@@ -4,20 +4,28 @@
 #   curl -fsSL https://signalman-relay.kaanyildiz-iosdev.workers.dev/install.sh | sh
 #
 # What it does, in this order, and nothing else:
-#   1. reads the release manifest (releases/latest.json) from the address this script came from;
+#   1. reads the release manifest (releases/latest.json) from the address this script came from, and checks its
+#      signature against the Signalman release key written below (RELEASE_KEYS) with openssl (or, where there is no
+#      openssl, with a Node already on this machine); without a valid signature it stops, having installed nothing;
+#      it also refuses a release older than the one installed here, or older than one this machine has already seen;
 #   2. uses Node 22 or newer if this machine has one; otherwise downloads Node from nodejs.org into
 #      ~/.signalman/runtime and checks it against nodejs.org's SHASUMS256.txt (a Node you have is never touched);
-#   3. downloads the bridge archive and checks its SHA-256 against the manifest before unpacking anything;
+#   3. downloads the bridge archive and checks its SHA-256 against the signed manifest before unpacking anything;
 #   4. puts the bridge in ~/.signalman/versions/<version> and points ~/.signalman/current at it;
 #   5. writes a `signalman` launcher into ~/.local/bin (and says so if that folder is not on your PATH);
 #   6. hands over to `signalman install`: a service of your own account (launchd on macOS, systemd on Linux) that
 #      starts at login and again whenever it stops, the agents it found, and the pairing code for your phone.
 # No sudo. Nothing outside ~/.signalman, ~/.local/bin and the one service file. Running it again updates in place and
-# keeps your keys and pairings. `signalman update` does the same later and also checks the release signature.
+# keeps your keys and pairings. `signalman update` does the same later, checking the same signature.
+#
+# What this cannot check: this script itself. It comes from the same address as the release, so read it before you
+# run it (curl -fsSL <address>/install.sh | less), or compare its SHA-256 with the one in the bridge's README.
 #
 # Options, after `sh -s --`:
-#   --no-service   install the program and the launcher only; start it yourself (signalman start, or signalman install)
-#   anything else  is passed to `signalman install` (for example --port 47601, --listen lan)
+#   --no-service       install the program and the launcher only; start it yourself (signalman start, or install)
+#   --allow-downgrade  install even when the release is older than the one installed here
+#   --no-verify        do NOT check the manifest's signature (whoever controls the address then chooses the code)
+#   anything else      is passed to `signalman install` (for example --port 47601, --listen lan)
 # Environment: SIGNALMAN_HOME (default ~/.signalman), SIGNALMAN_ORIGIN (where releases come from),
 #   SIGNALMAN_NODE_DIST (a mirror of https://nodejs.org/dist).
 #
@@ -27,6 +35,9 @@ set -eu
 
 DEFAULT_ORIGIN=https://signalman-relay.kaanyildiz-iosdev.workers.dev
 NODE_LINE=24          # the Node release line fetched when none is found (Long Term Support)
+# The Signalman release keys this script believes (P-256, SubjectPublicKeyInfo in base64, separated by spaces); the
+# same keys as RELEASE_KEYS in lib/release.mjs. SHA-256 of the first: e03cdeb6e212b10a0ed76cfbcebfeed4971bbf59b543b40c84cfabb260d19b49
+RELEASE_KEYS="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWzm7cnmqnXvRClFUa4go3do4BFKgPCfhVgE8tBWa6LFEimwpGLiCDb0IxZUZEuILfCfK4+5SOlhZge19j9Bt9Q=="
 
 say() { printf '%s\n' "$*"; }
 die() {
@@ -60,6 +71,70 @@ jstr() { printf '"%s"' "$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
 # A path as the person reads it: ~ for their home.
 disp() { case $1 in "$HOME"/*) printf '~/%s' "${1#"$HOME"/}" ;; *) printf '%s' "$1" ;; esac; }
 
+# ---- The release signature -------------------------------------------------------------------------------------
+# The release key signs lp(label) ‖ lp(name) ‖ lp(version) ‖ lp(file) ‖ lp(sha256) ‖ lp(size) ‖ lp(minNode)
+# [‖ lp(released) ‖ lp(sequence)], where lp(x) is x's length as two bytes, big-endian, then x (lib/release.mjs). These
+# functions rebuild exactly those bytes from the fields this script reads, so the signature covers what it uses.
+lp() {   # appends lp(<value>) to $SIGNED
+  n=$(printf '%s' "$1" | wc -c | tr -d ' ')
+  [ "$n" -lt 65536 ] || return 1
+  printf "\\$(printf '%03o' $((n / 256)))\\$(printf '%03o' $((n % 256)))" >> "$SIGNED"
+  printf '%s' "$1" >> "$SIGNED"
+}
+der_int() {   # 32 bytes as hex -> a DER INTEGER as hex
+  h=$1
+  while [ "${#h}" -gt 2 ] && [ "${h#00}" != "$h" ]; do h=${h#00}; done
+  case $h in [89a-f]*) h=00$h ;; esac
+  printf '02%02x%s' $((${#h} / 2)) "$h"
+}
+unhex() {   # hex -> bytes
+  h=$1
+  while [ -n "$h" ]; do b=${h%"${h#??}"}; h=${h#??}; printf "\\$(printf '%03o' $((0x$b)))"; done
+}
+# Checks $SIGNED against $SIG (raw r‖s, base64url) under each key in RELEASE_KEYS. Sets SIGNED_BY to the key's
+# SHA-256. Returns 1 when no key signed it, 2 when there is nothing here to check a signature with.
+check_signature() {
+  if has openssl; then
+    printf '%s==' "$(printf '%s' "$SIG" | tr '_-' '/+')" | openssl base64 -d -A > "$TMP_DIR/sig.raw" 2>/dev/null || return 1
+    [ "$(wc -c < "$TMP_DIR/sig.raw" | tr -d ' ')" = 64 ] || return 1
+    hex=$(od -An -v -tx1 "$TMP_DIR/sig.raw" | tr -d ' \n')
+    body="$(der_int "$(printf '%s' "$hex" | cut -c1-64)")$(der_int "$(printf '%s' "$hex" | cut -c65-128)")"
+    unhex "30$(printf '%02x' $((${#body} / 2)))$body" > "$TMP_DIR/sig.der"
+    for k in $RELEASE_KEYS; do
+      { echo '-----BEGIN PUBLIC KEY-----'; printf '%s\n' "$k" | fold -w 64; echo '-----END PUBLIC KEY-----'; } > "$TMP_DIR/key.pem"
+      if openssl dgst -sha256 -verify "$TMP_DIR/key.pem" -signature "$TMP_DIR/sig.der" "$SIGNED" > /dev/null 2>&1; then
+        SIGNED_BY=$(printf '%s' "$k" | openssl base64 -d -A | openssl dgst -sha256 | sed 's/^.*= *//')
+        return 0
+      fi
+    done
+    return 1
+  fi
+  # No openssl: a Node 16 or newer already here can check it (Node's own crypto, the same ECDSA P-256 / SHA-256).
+  for candidate in "$SM_HOME/runtime/current/bin/node" "$(command -v node 2>/dev/null || true)"; do
+    [ -n "$candidate" ] && [ -x "$candidate" ] || continue
+    v=$("$candidate" -p 'process.versions.node' 2>/dev/null) || continue
+    case ${v%%.*} in '' | *[!0-9]*) continue ;; esac
+    [ "${v%%.*}" -ge 16 ] || continue
+    SIGNED_BY=$("$candidate" -e '
+      const c = require("crypto"), [file, sig, ...keys] = process.argv.slice(1), data = require("fs").readFileSync(file);
+      const k = keys.find((k) => { try { return c.verify("sha256", data, { key: Buffer.from(k, "base64"), format: "der", type: "spki", dsaEncoding: "ieee-p1363" }, Buffer.from(sig, "base64url")); } catch { return false; } });
+      if (!k) process.exit(1);
+      console.log(c.createHash("sha256").update(Buffer.from(k, "base64")).digest("hex"));' "$SIGNED" "$SIG" $RELEASE_KEYS) && return 0
+    return 1
+  done
+  return 2
+}
+
+# -1, 0 or 1: version $1 against version $2, by number in each of x.y.z.
+vercmp() {
+  for i in 1 2 3; do
+    x=$(printf '%s' "$1" | cut -d . -f "$i"); y=$(printf '%s' "$2" | cut -d . -f "$i")
+    if [ "${x:-0}" -lt "${y:-0}" ]; then echo -1; return; fi
+    if [ "${x:-0}" -gt "${y:-0}" ]; then echo 1; return; fi
+  done
+  echo 0
+}
+
 # Node 22 or newer: Signalman's own (an earlier install), then the one on PATH. Sets NODE and NODE_VERSION.
 find_node() {
   for candidate in "$SM_HOME/runtime/current/bin/node" "$(command -v node 2>/dev/null || true)"; do
@@ -75,13 +150,17 @@ find_node() {
 
 usage() {
   say "Signalman bridge installer: curl -fsSL $DEFAULT_ORIGIN/install.sh | sh"
-  say "  sh -s -- --no-service     install the program and the launcher only"
-  say "  sh -s -- <options>        anything else goes to 'signalman install' (for example --port 47601)"
+  say "  sh -s -- --no-service       install the program and the launcher only"
+  say "  sh -s -- --allow-downgrade  install even a release older than the one installed here"
+  say "  sh -s -- --no-verify        skip the release signature check (whoever controls the address chooses the code)"
+  say "  sh -s -- <options>          anything else goes to 'signalman install' (for example --port 47601)"
   say "Environment: SIGNALMAN_HOME, SIGNALMAN_ORIGIN, SIGNALMAN_NODE_DIST. The script's own comments say what it does."
 }
 
 main() {
   SERVICE=1
+  VERIFY=1
+  DOWNGRADE=0
   n=$#
   i=0
   while [ "$i" -lt "$n" ]; do
@@ -90,6 +169,8 @@ main() {
     i=$((i + 1))
     case $a in
       --no-service) SERVICE=0 ;;
+      --no-verify) VERIFY=0 ;;
+      --allow-downgrade) DOWNGRADE=1 ;;
       -h | --help) usage; return 0 ;;
       *) set -- "$@" "$a" ;;
     esac
@@ -145,6 +226,65 @@ main() {
   MIN_MAJOR=${MIN_NODE%%.*}
   case $MIN_MAJOR in '' | *[!0-9]*) MIN_MAJOR=22 ;; esac
 
+  # The signature, before anything the manifest says is trusted: the SHA-256 below is only as good as this.
+  SEQUENCE=$(field "$MANIFEST" sequence)
+  RELEASED=$(field "$MANIFEST" released)
+  SIG=$(field "$MANIFEST" signature)
+  if [ "$VERIFY" = 1 ]; then
+    [ "$(field "$MANIFEST" name)" = signalman-bridge ] || die "the release manifest at $ORIGIN is not for the Signalman bridge. Nothing was installed."
+    printf '%s' "$SIG" | grep -Eq '^[A-Za-z0-9_-]{86}$' || die "the release manifest at $ORIGIN carries no signature, so nothing in it can be trusted. Nothing was installed."
+    SIGNED=$TMP_DIR/signed
+    : > "$SIGNED"
+    if [ -n "$SEQUENCE" ]; then
+      case $SEQUENCE in *[!0-9]*) die "the release manifest at $ORIGIN carries a sequence that is not a number. Nothing was installed." ;; esac
+      printf '%s' "$RELEASED" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$' || die "the release manifest at $ORIGIN carries no release time. Nothing was installed."
+      lp signalman/v2/release
+    else
+      lp signalman/v1/release
+    fi
+    for v in signalman-bridge "$VERSION" "$FILE" "$SHA" "$SIZE" "$MIN_NODE"; do lp "$v"; done
+    if [ -n "$SEQUENCE" ]; then lp "$RELEASED"; lp "$SEQUENCE"; fi
+    SIGNED_BY=
+    status=0
+    check_signature || status=$?
+    if [ "$status" = 2 ]; then
+      die "this machine has neither openssl nor Node 16 or newer, so the release signature cannot be checked, and nothing unchecked is installed. Install openssl (for example: sudo apt install openssl, or sudo dnf install openssl) and run this again. To install without checking it, run this again with --no-verify (sh -s -- --no-verify): whoever controls $ORIGIN would then choose the code that runs as you. Nothing was installed."
+    fi
+    [ "$status" = 0 ] || die "the release manifest at $ORIGIN is not signed by the Signalman release key. Someone may have changed it; do not install from that address. Nothing was installed."
+    say "The release manifest is signed by the Signalman release key (SHA-256 of the key: $SIGNED_BY)."
+  else
+    say "--no-verify: the release manifest's signature is NOT checked. Whoever controls $ORIGIN, or the way to it, chooses"
+    say "the code installed here, which runs as you. The archive is still checked against the manifest's SHA-256, which"
+    say "proves only that it is the archive that unchecked manifest names."
+  fi
+  # The first manifest format (1.0.0) signs no time and no sequence: its `released` is unsigned text, so it is not used.
+  case $SEQUENCE in
+    '') SEQUENCE=0; RELEASED= ;;
+    *[!0-9]*) die "the release manifest at $ORIGIN carries a sequence that is not a number. Nothing was installed." ;;
+  esac
+
+  # Never back to an older release without being told to: not older than the one installed, nor older in the sequence
+  # of releases than one this machine has already seen (install.json, release-seen.json).
+  INSTALLED=
+  if [ -L "$SM_HOME/current" ]; then INSTALLED=$(readlink "$SM_HOME/current"); INSTALLED=${INSTALLED##*/}; fi
+  case $INSTALLED in '' | *[!0-9.]*) INSTALLED= ;; esac
+  if [ -n "$INSTALLED" ] && [ ! -f "$SM_HOME/versions/$INSTALLED/bin/signalman.mjs" ]; then INSTALLED=; fi
+  FLOOR=0
+  for f in "$SM_HOME/install.json" "$SM_HOME/release-seen.json"; do
+    [ -f "$f" ] || continue
+    s=$(field "$f" sequence)
+    case $s in '' | *[!0-9]*) continue ;; esac
+    if [ "$s" -gt "$FLOOR" ]; then FLOOR=$s; fi
+  done
+  if [ "$DOWNGRADE" = 0 ]; then
+    if [ -n "$INSTALLED" ] && [ "$(vercmp "$VERSION" "$INSTALLED")" = -1 ]; then
+      die "this machine has Signalman bridge $INSTALLED, and $ORIGIN offers the older $VERSION. An install never goes back by itself; to go back on purpose, run this again with --allow-downgrade (sh -s -- --allow-downgrade), or use signalman update --rollback. Nothing was installed."
+    fi
+    if [ "$SEQUENCE" -lt "$FLOOR" ]; then
+      die "the release at $ORIGIN ($VERSION, sequence $SEQUENCE) is older than one this machine has already seen (sequence $FLOOR): that address may be holding a newer release back. Nothing was installed."
+    fi
+  fi
+
   NODE=
   NODE_VERSION=
   OLD_NODE=
@@ -162,7 +302,7 @@ main() {
 
   say ""
   say "This will:"
-  say "  - download $FILE ($((SIZE / 1024)) KB) from $ORIGIN and check its SHA-256 against the release manifest"
+  say "  - download $FILE ($((SIZE / 1024)) KB${RELEASED:+, released ${RELEASED%%T*}}) from $ORIGIN and check its SHA-256 against the signed manifest"
   if [ -n "$NODE" ]; then
     say "  - run it with Node $NODE_VERSION at $NODE"
   else
@@ -274,6 +414,8 @@ main() {
     say "  \"launcher\": $(jstr "$LAUNCHER"),"
     say "  \"node\": $(jstr "$NODE"),"
     say "  \"version\": $(jstr "$VERSION"),"
+    say "  \"sequence\": $SEQUENCE,"
+    if [ "$SEQUENCE" != 0 ]; then say "  \"released\": $(jstr "$RELEASED"),"; fi
     say "  \"installedAt\": $(jstr "$(date -u +%Y-%m-%dT%H:%M:%SZ)"),"
     if [ -n "$CREATED" ]; then say '  "created": ['; say "$CREATED"; say '  ]'; else say '  "created": []'; fi
     say '}'

@@ -1,11 +1,12 @@
 {
   "name": "signalman-bridge",
-  "version": "1.0.0",
-  "file": "signalman-bridge-1.0.0.tar.gz",
-  "sha256": "02986067f9564914b63fafac9c808e8261a0d65d3d482bafd14ad18cfe4004d5",
-  "size": 283393,
+  "version": "1.0.1",
+  "file": "signalman-bridge-1.0.1.tar.gz",
+  "sha256": "e9d1e5cd767196806abb42b507ca4d5948c4c1ea3054759b49dcc68932ab70fa",
+  "size": 308080,
   "minNode": "22.0.0",
-  "released": "2026-12-03",
+  "released": "2026-12-04T00:00:00Z",
+  "sequence": 1,
   "license": "FSL-1.1-MIT",
   "commands": {
     "install": "curl -fsSL https://signalman-relay.kaanyildiz-iosdev.workers.dev/install.sh | sh",
@@ -15,5 +16,5 @@
     "update": "signalman update",
     "uninstall": "signalman uninstall"
   },
-  "signature": "4zPl3nEUwoVrkI2qa5WkNmwHgAM3_aFLvNI2XnYbh7baei31hRlzinoF0jj1UhRmv8GgFHdc2TThUPOWnpSpCA"
+  "signature": "D-Ha1LIS4Mxsw7J7-Pl45wQmoNlX5GJN0ed_BucxXh9Ts01Wtd6FLdAF3NEDUmIPVWMupQ3AP--L5sRefWULCg"
 }
