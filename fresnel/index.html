@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fresnel · Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Help with Fresnel, the DMX show console for iPad.">
+<style>
+  :root { --bg:#E7E4DE; --surface:#F3F1EC; --ink:#1B1A18; --muted:#5A5650; --faint:#8D8880; --anchor:#9A5A00; --line:#C2BDB3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0C0C0D; --surface:#161617; --ink:#E6E1D8; --muted:#B3ADA3; --faint:#8A857D; --anchor:#F2A33A; --line:#2B2A2C; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { margin-bottom: 32px; }
+  .mark { width: 56px; height: 56px; display: block; margin-bottom: 20px; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--anchor); }
+  h1 { font-family: 'Barlow Condensed', 'Avenir Next Condensed', -apple-system, sans-serif; font-size: 2.3rem; line-height: 1.1; font-weight: 600; margin-top: 6px; }
+  .lede { color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 28px 0 6px; }
+  p, li { color: var(--muted); margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  code { font: 0.9em ui-monospace, 'SF Mono', Menlo, monospace; }
+  a { color: var(--anchor); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sheet { background: var(--surface); border-radius: 8px; padding: 8px 24px 24px; border: 1px solid var(--line); }
+  .updated { color: var(--faint); font-size: 0.85rem; margin-top: 24px; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.85rem; }
+  footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="mark" viewBox="0 0 56 56" role="img" aria-label="A Fresnel lens, lit"><rect x="4" y="4" width="48" height="48" rx="6" fill="#111"/><circle cx="28" cy="28" r="17" fill="#C86A14"/><circle cx="28" cy="28" r="13.5" fill="none" stroke="#F7C473" stroke-width="1.4"/><circle cx="28" cy="28" r="10" fill="none" stroke="#FAD69A" stroke-width="1.4"/><circle cx="28" cy="28" r="6.5" fill="#FFE9BF"/><circle cx="28" cy="28" r="3.2" fill="#FFFDF5"/></svg>
+      <p class="eyebrow">Fresnel · Support</p>
+      <h1>A show on the beat, on your own lights.</h1>
+      <p class="lede">Fresnel builds a light show from your song, lets you see it on a 3D stage, and runs it live on your lights over Art-Net or sACN. Answers to what people ask most, and how to reach us.</p>
+    </header>
+    <div class="sheet">
+      <h2>Connecting to your lights</h2>
+      <p>Fresnel talks to an Art-Net or sACN node (a small box that turns network data into DMX for your fixtures). In the show's <strong>Output</strong> page, add the node's IP address (printed on the node or shown in its own setup page), choose Art-Net or sACN and the universe, then press <strong>Go live</strong>. Fresnel sends straight to that address; USB DMX dongles are not supported in this version.</p>
+      <h2>"Local network" was turned off</h2>
+      <p>iPadOS asks once whether Fresnel may use the local network. If you said no, turn it on in Settings → Privacy &amp; Security → Local Network → Fresnel, then go live again.</p>
+      <h2>My fixture is not in the library</h2>
+      <p>The library holds the Open Fixture Library. If your fixture is missing, import its GDTF file from the maker's website (Files → share to Fresnel, or Add fixtures → Import GDTF file), or build a profile in a few minutes with Add fixtures → Build a profile: name the channels in the order your fixture's manual lists them.</p>
+      <h2>A song will not analyse</h2>
+      <p>Songs streamed from Apple Music are protected and cannot be read by any app. Use an audio file you own (MP3, AAC, WAV, AIFF or FLAC) from Files. If the beats land between the lights, open the song in the Show page and use Half tempo, Double tempo or "Bar 1 starts at the playhead".</p>
+      <h2>Running lights behind a DJ app</h2>
+      <p>iPadOS pauses ordinary network traffic when an app leaves the screen. Fresnel keeps sending when the show is playing its own music, when it sits beside your DJ app in Split View or Stage Manager, or when a second iPad or iPhone runs it as the output node. The top bar says which one is keeping your show alive. If none applies, Fresnel warns you before you leave, and the lights hold the last look.</p>
+      <h2>Purchases</h2>
+      <p>To restore Fresnel Pro on a new iPad, open Settings in the show gallery and tap <strong>Restore purchases</strong>. To cancel a subscription, open the Settings app → your name → Subscriptions → Fresnel. Cancelling stops the next renewal; you keep Pro until the end of the period you paid for.</p>
+      <h2>Contact</h2>
+      <p>Write to <a href="mailto:makstechnologyglobal@gmail.com?subject=Fresnel">makstechnologyglobal@gmail.com</a>. Tell us your iPad model, the iPadOS version and, for a connection problem, the node you use.</p>
+    </div>
+    <p class="updated">Last updated December 4, 2026</p>
+    <footer>
+      <p>© 2026 MAKS Yazılım ve Teknoloji. All rights reserved.</p>
+      <p><a href="./">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+      <p>Art-Net™ Designed by and Copyright Artistic Licence Engineering Ltd. sACN is ANSI E1.31. Fixture data from the Open Fixture Library (open-fixture-library.org), MIT licence. Fresnel is not affiliated with any lighting manufacturer or with Apple Inc.</p>
+    </footer>
+  </div>
+</body>
+</html>
