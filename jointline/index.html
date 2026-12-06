@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Jointline Support and Methodology</title>
+<meta name="description" content="Help for Jointline, the goniometer, scoliometer and posture kit for physical therapists and chiropractors: how each instrument measures, Jointline's own measured error, backups, plans and contact.">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--paper:#F6F5F1;--sheet:#FFFFFF;--rule:#E2E0D8;--ink:#1B1D20;--ink2:#5B6067;--ink3:#8D9197;--gauge:#1E4FD8;--flag:#9A6500;--flagwash:#FFF1D2;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#111315;--sheet:#1A1D20;--rule:#2B2F33;--ink:#ECEAE4;--ink2:#A2A6AC;--ink3:#6E7379;--gauge:#7A96FF;--flag:#FFB938;--flagwash:#3A2B0E}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 40px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+header img{width:64px;height:64px;border-radius:14px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
+h1{margin:4px 0 0;font:700 clamp(28px,4.4vw,36px)/1.15 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.lede{margin:16px 0 28px;color:var(--ink2)}
+h2{margin:40px 0 10px;font:700 22px/1.25 var(--sans);color:var(--ink);padding-top:12px;border-top:1.5px solid var(--ink)}
+h3{margin:24px 0 6px;font:600 17px/1.4 var(--sans);color:var(--ink)}
+p,li{margin:0 0 10px}
+ul{padding-left:22px;margin:0 0 12px}
+a{color:var(--gauge)}
+strong{color:var(--ink);font-weight:600}
+.note{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:16px 0}
+.flag{background:var(--flagwash);color:var(--ink);border-radius:10px;padding:12px 16px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;background:var(--sheet);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+th.n{text-align:right}
+.cap{font-size:14px;color:var(--ink3)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+nav.toc{font-size:15px}
+nav.toc a{margin-right:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="img/icon-180.png" alt="">
+  <div><p class="eyebrow">Jointline · Support</p><h1>Goniometer, scoliometer and posture, in one client record</h1></div>
+</header>
+<p class="lede">Jointline measures joints with the camera or the motion sensors, the spine with a scoliometer and dual inclinometry, and posture in four views with a gravity plumb line. Every number is kept with the client, change between visits is charted, and the report prints for the note.</p>
+<nav class="toc"><a href="#start">Getting started</a> <a href="#method">Methodology and measured error</a> <a href="#validation">Validation study</a> <a href="#backup">Backup and devices</a> <a href="#plans">Plans</a> <a href="#help">Fixing problems</a> <a href="#contact">Contact</a></nav>
+
+<div class="flag"><strong>A measurement aid for trained clinicians.</strong> Interpretation and decisions remain the clinician's. Jointline makes no diagnosis and holds no regulatory clearance. If you are measuring yourself, check with a clinician before acting on a number.</div>
+
+<h2 id="start">Getting started</h2>
+<ul>
+<li><strong>Measuring is free, without limits.</strong> Every instrument works without a plan: the camera goniometer with arm correction, the whole sensor catalog, the scoliometer and angle on a photo. Readings without a client wait in Recent (the last ten).</li>
+<li><strong>Camera goniometer.</strong> Choose a camera motion (shoulder flexion and abduction, elbow, hip flexion, knee, ankle, cervical and trunk lateral flexion). Hold the device level and square to the plane of the motion; the guards say what is wrong ("Show the whole leg", "Turn the client a little to the left"). The frame is kept when the angle has peaked and held; confirm or move the arms under the magnifier, then save.</li>
+<li><strong>Inclinometer.</strong> Calibrate once (flat, turned 180°, then on the long edge). Lay the device where the placement guide shows; the reading locks after one second still at end range. Two-placement and dual-inclinometer modes walk through each placement.</li>
+<li><strong>Scoliometer.</strong> Adams forward bend, the device across the back on your thumbs, the centre line over the spine. Sweep from the upper thoracic to the lumbar spine; the peak and its side are kept per region. Set your own referral line in the instrument's options.</li>
+<li><strong>Posture.</strong> Up to four views with the device level at pelvis height. Confirm the proposed landmarks and place the ones only a clinician can (C7, tragus, ASIS/PSIS, trochanter, malleolus). Mark the client's height, or a known length, for centimetres.</li>
+<li><strong>Reports.</strong> From a visit: the visit report (Clinical note or Client copy), copy as note, print or share. From a client's progress: the progress report and CSV.</li>
+</ul>
+
+<h2 id="method">Methodology and measured error</h2>
+<p>Every number below is Jointline's own, measured on <strong>6 December 2026</strong> with the engine's command-line checker on rendered bodies and synthetic sensor recordings. <strong>No real person has been measured yet.</strong> These tables will be joined by device and person tables as they are measured; no claim is made beyond them.</p>
+
+<h3>Camera goniometer</h3>
+<p>Apple's on-device body pose detector proposes the joint centres; the stationary and moving arms are drawn between them, and the angle between the arms is the reading. You confirm or move the arms on the still frame; the stored value is the arms you confirm, and the record keeps whether and how far they were moved. The camera is offered only for large single-plane motions; rotations, the forearm, the wrist, the fingers and the spine are measured with the inclinometer.</p>
+<table>
+<tr><th>Motion and view (camera square to the plane)</th><th class="n">Median</th><th class="n">90th pct</th><th class="n">Within 5°</th></tr>
+<tr><td>Shoulder flexion, side</td><td class="n">3.3°</td><td class="n">8.0°</td><td class="n">64%</td></tr>
+<tr><td>Shoulder abduction, front</td><td class="n">3.9°</td><td class="n">16.8°</td><td class="n">61%</td></tr>
+<tr><td>Shoulder abduction, back</td><td class="n">1.8°</td><td class="n">12.9°</td><td class="n">67%</td></tr>
+<tr><td>Elbow flexion, side</td><td class="n">7.0°</td><td class="n">12.6°</td><td class="n">28%</td></tr>
+<tr><td>Elbow flexion, front camera</td><td class="n">7.2°</td><td class="n">11.3°</td><td class="n">33%</td></tr>
+<tr><td>Hip flexion, lying, side</td><td class="n">4.3°</td><td class="n">12.8°</td><td class="n">59%</td></tr>
+<tr><td>Knee flexion, lying, side</td><td class="n">4.8°</td><td class="n">22.1°</td><td class="n">53%</td></tr>
+<tr><td>Knee flexion, standing, side</td><td class="n">7.3°</td><td class="n">50.0°</td><td class="n">22%</td></tr>
+<tr><td>Ankle dorsiflexion, lying</td><td class="n">9.7°</td><td class="n">19.0°</td><td class="n">10%</td></tr>
+<tr><td>Cervical lateral flexion, front</td><td class="n">7.9°</td><td class="n">19.2°</td><td class="n">17%</td></tr>
+<tr><td>Trunk lateral flexion, front</td><td class="n">0.8°</td><td class="n">1.8°</td><td class="n">100%</td></tr>
+<tr><td>Trunk lateral flexion, back</td><td class="n">1.0°</td><td class="n">2.2°</td><td class="n">100%</td></tr>
+</table>
+<p class="cap">1,332 rendered frames: six CC0 body shapes, two lightings, three framings. Error of the arms Jointline proposes, before the clinician confirms them, against the known joint angle. Renders, not people.</p>
+<p>The proposal reads low at end range (elbow 117.9° for a true 128°; shoulder 141.8° for 152.1°), which is why every reading is confirmed on the still frame. Turning the camera 20–30° off the plane raises the error (for shoulder flexion, from 3.3° to 6.0–8.4°). The plane guard decided correctly for 70% of side-view renders set square or at 10° and refused 63% of those at 20–30°; because one frame cannot decide this reliably, off-plane holds only the automatic capture, and a reading taken by hand anyway is stored with the estimate.</p>
+<p>Published work on Apple's pose detection at the shoulder (JSES International, 2025) found good agreement for abduction and flexion and poor agreement for extension and internal rotation, with a smallest detectable difference of 4 to 8°.</p>
+
+<h3>Inclinometer and spine</h3>
+<p>The device's attitude against gravity, with the measuring axis chosen from the motion and the placement; "Reposition" is shown instead of a number when gravity runs nearly along that axis. Dual inclinometry takes the upper reading minus the lower one, one device used in turn (AMA Guides method).</p>
+<table>
+<tr><th>Check, on 39 synthetic recordings with sensor offset, table tilt, noise and hand tremor</th><th class="n">Result</th></tr>
+<tr><td>Two-position calibration recovers the injected offset</td><td class="n">within 0.003°</td></tr>
+<tr><td>Locked angle, clean recording</td><td class="n">within 0.01°</td></tr>
+<tr><td>Locked angle, 8–12 Hz hand tremor</td><td class="n">within 0.38°</td></tr>
+<tr><td>Two placements and dual lumbar inclinometry, with tremor</td><td class="n">within 1°</td></tr>
+<tr><td>Static scoliometer (ATR) over ±45°</td><td class="n">within 0.2°</td></tr>
+<tr><td>Sweep over a double curve</td><td class="n">both humps, sides and regions found</td></tr>
+</table>
+<p>The scoliometer measures the angle of trunk rotation in the forward bend, a surface screening measure. Jointline shows the angle and your own referral line, never a verdict and never a Cobb angle.</p>
+
+<h3>Posture</h3>
+<p>The gravity vector is recorded at the shutter, so the plumb line is true vertical; imported photos take their vertical from two taps on a door frame and are marked. Side views are corrected for camera parallax with the client's own widths from the front and back views. Centimetres appear only with a scale (the client's height between head and floor marks, or a known length in the plane of the body).</p>
+<table>
+<tr><th>On 204 renders, seven postures, four views, landmarks placed on their true positions</th><th class="n">Result</th></tr>
+<tr><td>Every angle</td><td class="n">within 0.29°</td></tr>
+<tr><td>Every distance, both scale methods</td><td class="n">within 0.32 cm</td></tr>
+<tr><td>Without the parallax correction (craniovertebral angle)</td><td class="n">off by up to 5°</td></tr>
+</table>
+
+<h3>Reference values</h3>
+<p>AAOS (Greene and Heckman, <em>The Clinical Measurement of Joint Motion</em>, 1994); age- and sex-specific values from the CDC normal joint motion study (Soucie et al., <em>Haemophilia</em> 2011) where both are known; AMA Guides 5th edition for spinal dual inclinometry; or your own values. Every value shows its source in the app and on the report.</p>
+
+<h2 id="validation">Validation study (protocol)</h2>
+<p>The measurement that cannot be made on renders is agreement with a universal goniometer on people. The protocol: at least 10 adults (target 20), two experienced raters, a 12-inch universal goniometer as the reference (a bubble inclinometer for the spine), Jointline's camera goniometer with rater-confirmed arms and its calibrated inclinometer, counterbalanced order, analysed with Bland–Altman limits of agreement and ICC(2,1). Its results will be published on this page when it has been run.</p>
+
+<h2 id="backup">Backup, privacy and moving devices</h2>
+<ul>
+<li>Client records and photos stay on the device. Jointline has no account and no server, does not use iCloud, and leaves the records out of device backups.</li>
+<li><strong>Settings → Encrypted backup</strong> makes a <code>.jointline</code> file of every client, visit, reading and photo, encrypted with your passphrase (AES-GCM, key from PBKDF2). Save it to Files or AirDrop it to your other iPhone or iPad and open it there with the same passphrase. Without the passphrase nobody, including us, can open it.</li>
+<li>When a restored client is already on the device you choose to keep both or replace this device's copy.</li>
+<li>App lock (Face ID, Touch ID or passcode) and a covered app-switcher snapshot are in Settings. See the <a href="privacy.html">privacy policy</a>.</li>
+</ul>
+
+<h2 id="plans">Plans</h2>
+<p>Measuring is free. A plan adds clients and visits, change charts and goals, posture analysis, the spine records, the visit and progress reports, the note text and CSV: weekly (with a reduced first week), yearly, or a one-time purchase. Prices are shown in the app as the App Store returns them. Subscriptions renew until cancelled in the iPhone's Settings → Apple Account → Subscriptions; deleting the app does not cancel them. Restore purchases is in Settings and on every plan screen. Backup and restore are never behind a plan.</p>
+
+<h2 id="help">Fixing problems</h2>
+<h3>The camera says it cannot see the person</h3>
+<p>Step back until the whole limb is in view, use even light, and keep one person in frame (tap the client if there are two). The camera works with the rear or the front camera; if camera access was declined, allow it in Settings → Jointline → Camera, or use the inclinometer or a photo.</p>
+<h3>The inclinometer reads off by a degree or two</h3>
+<p>Run the calibration again on a firm table, especially after changing the case. The quick check flat on a table should read 0.0° ± 0.3°.</p>
+<h3>"Reposition" instead of a number</h3>
+<p>Gravity is running nearly along the measuring axis, so the angle would be unreliable. Turn the device on the limb as the placement guide shows.</p>
+<h3>A backup does not open</h3>
+<p>"That passphrase does not open this backup" means the passphrase differs from the one used to make it. "This backup is damaged" means the file was changed or cut short in transfer: copy it again from where it was saved.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions, a motion you need, or a problem: <a href="mailto:kaan@maks-global.com?subject=Jointline">kaan@maks-global.com</a>. Please leave client names and details out of messages.</p>
+
+<footer>
+<p>Jointline is published by Evren Akdam. <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+<p>Jointline is a measurement aid; it is not affiliated with Apple Inc. Last updated December 6, 2026.</p>
+</footer>
+</div>
+</body>
+</html>
