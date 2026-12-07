@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bursar · Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Support for Bursar, the check printing app for small businesses.">
+<style>
+  :root { --desk:#F1EEE6; --paper:#FAF8F3; --raised:#FFFEFB; --rule:#DAD5C8; --ink:#14213D; --soft:#4F5B76; --faint:#858DA1; --green:#256B57; --wash:#E1EEE7; --check:#E7F1EB; --edge:#B8C9BF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --desk:#0D1422; --paper:#151E30; --raised:#1C2740; --rule:#2B3752; --ink:#EEEBE3; --soft:#A9B2C6; --faint:#77819A; --green:#63B797; --wash:#1B3A33; --check:#E3EDE7; --edge:#0A0F1A; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--desk); color: var(--ink); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 48px 16px 40px; }
+  header { margin-bottom: 28px; }
+  .mark { display: block; width: 168px; height: 52px; margin-bottom: 18px; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+  h1 { font-size: 2rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; margin-top: 6px; }
+  .lede { color: var(--soft); margin-top: 10px; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 26px 0 6px; color: var(--ink); }
+  p, li { color: var(--soft); margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sheet { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 4px 22px 22px; }
+  .contact { background: var(--wash); border-radius: 12px; padding: 14px 18px; margin-top: 18px; }
+  .contact p { color: var(--ink); }
+  .updated { color: var(--faint); font-size: 0.85rem; margin-top: 22px; }
+  footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 0.85rem; }
+  footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="mark" viewBox="0 0 168 52" role="img" aria-label="A check with its bank line"><rect x="1" y="1" width="166" height="50" rx="3" fill="var(--check)" stroke="var(--edge)"/><line x1="12" y1="18" x2="100" y2="18" stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.2"/><rect x="118" y="12" width="38" height="10" rx="1" fill="none" stroke="var(--ink)" stroke-opacity="0.35"/><g fill="var(--ink)"><rect x="14" y="36" width="3" height="8"/><rect x="19" y="38" width="2" height="6"/><rect x="25" y="36" width="3" height="8"/><rect x="31" y="36" width="2" height="8"/><rect x="35" y="39" width="3" height="5"/><rect x="41" y="36" width="3" height="8"/><rect x="47" y="36" width="2" height="8"/><rect x="51" y="38" width="3" height="6"/><rect x="60" y="36" width="3" height="8"/><rect x="66" y="36" width="2" height="8"/><rect x="70" y="39" width="3" height="5"/><rect x="76" y="36" width="3" height="8"/><rect x="82" y="38" width="2" height="6"/><rect x="86" y="36" width="3" height="8"/></g><line x1="98" y1="40" x2="156" y2="40" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="eyebrow">Bursar · Support</p>
+      <h1>Checks that print where they should.</h1>
+      <p class="lede">Bursar prints business and personal checks on blank or pre-printed check paper, keeps the register, runs pay runs and hands the books and the bank the files they ask for. Answers to what people ask most, and how to reach us.</p>
+    </header>
+    <div class="sheet">
+      <h2>Will my bank take these checks?</h2>
+      <p>Bursar draws the bank line at the bottom of the check (routing number, account number, check number) to the measurements of the E-13B standard, in the positions banks read, and checks the routing number's checksum before anything prints. Most checks today are captured as images and read optically. Some still pass through magnetic readers, where a check printed with ordinary toner may be repaired by hand, slowed down or charged a fee. MICR toner is the safe choice for checks you write often. Ask your bank once before you start. Bursar never prints a check for an account you have not set up, and never prints novelty checks.</p>
+      <h2>The first check printed too high, too low or off to one side</h2>
+      <p>Open Settings › Printing › Line up the printer. Bursar prints one alignment page on plain paper; hold it against a sheet of your check paper, read the three numbers where the scales meet, and enter them. The correction is kept for that printer and that paper. If a check misprinted, answer "Not really" after printing: Bursar voids it in the register and prints it again with a new number.</p>
+      <h2>Which check paper works?</h2>
+      <p>Blank check stock with the check on top, in the middle or at the bottom, three checks per page, wallet checks (three per page with stubs on the left), and pre-printed voucher and standard checks from your bank or a check printer. Each layout is drawn from the paper maker's published measurements. Choose the paper in the check writer's More menu or in Settings › Accounts.</p>
+      <h2>I have no printer here</h2>
+      <p>In the check writer or a pay run, open the More menu and choose Save as PDF to print elsewhere. Print the file at 100% (Actual size), never "fit to page". On a Mac, Bursar uses the Mac's own print panel.</p>
+      <h2>What does a plan add?</h2>
+      <p>Your first real check prints free, with nothing printed across it. A Bursar Pro plan prints every check and opens pay runs, recurring checks, books exports, the bank's positive pay file, statement reconciliation and more accounts. Prices are shown in the app before you buy.</p>
+      <h2>Restore, change or cancel a plan</h2>
+      <p>On a new iPhone, iPad or Mac, open Settings › Plan › Restore purchases. To change or cancel a subscription, open Settings on your device › your name › Subscriptions. Cancel at least 24 hours before the renewal date to stop the next charge.</p>
+      <h2>Where are my account numbers kept?</h2>
+      <p>Only in the Keychain of the device you typed them on. They are not synced to iCloud, not put in backups or exports, and never sent to us. On a second device you type the account number once. Signatures are encrypted with a key that never leaves the device.</p>
+      <h2>Which files can Bursar write for my books and my bank?</h2>
+      <p>QuickBooks Desktop (IIF), QuickBooks Online (the bank-upload CSV), QIF and a plain CSV of the register; a positive pay issue file in one of 13 bank layouts or your own column map; a reconciliation report as PDF. Statements import from OFX, QFX and CSV files. Each file follows its published format; check your bank's or your accounting software's import screen the first time.</p>
+      <div class="contact">
+        <p>Something else, a paper we should add, or a problem: write to <a href="mailto:makstechnologyglobal@gmail.com?subject=Bursar">makstechnologyglobal@gmail.com</a>. In the app, Settings › Email support adds the notes you wrote there. Please leave account and routing numbers out of messages.</p>
+      </div>
+      <p class="updated">Last updated December 7, 2026</p>
+    </div>
+    <footer>
+      <p>Bursar is published by Evren Akdam. <a href="./">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+      <p>Bursar is not affiliated with any bank, with Intuit or with Apple Inc. QuickBooks and Quicken are trademarks of their owners and are named only to say which files Bursar writes.</p>
+    </footer>
+  </div>
+</body>
+</html>
