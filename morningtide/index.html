@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Morningtide Support</title>
+<meta name="description" content="Help for Morningtide, the sunrise alarm clock: how it wakes you with light, birdsong and an alarm that rings through Silent mode, setting up your lamps, plans and contact.">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--ground:#0A090D;--raised:#15131B;--line:#262230;--ink:#F3EADF;--ink2:#A39A95;--ink3:#6C6570;--dawn:#F6A35C;--unlit:#8FB3FF;
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --serif:"New York",ui-serif,Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:light){:root{--ground:#FBF6EF;--raised:#FFFDF9;--line:#EADFD2;--ink:#241C18;--ink2:#6E625B;--ink3:#9A8E86;--dawn:#B4560F;--unlit:#2F5FC4}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:700px;margin:0 auto;padding:48px 20px 40px}
+header{display:flex;gap:16px;align-items:center}
+header img{width:64px;height:64px;border-radius:14px}
+h1{margin:0;font:600 34px/1.15 var(--serif);color:var(--ink)}
+.lede{margin:18px 0 8px;color:var(--ink)}
+h2{margin:36px 0 8px;font:600 22px/1.3 var(--serif);color:var(--ink)}
+h3{margin:22px 0 4px;font:600 17px/1.4 var(--sans);color:var(--ink)}
+p,li{margin:0 0 10px}
+ul{padding-left:22px}
+a{color:var(--dawn)}
+strong{color:var(--ink);font-weight:600}
+nav{margin:18px 0 0;font-size:15px}
+nav a{margin-right:14px;white-space:nowrap}
+.sheet{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+.cold{color:var(--unlit)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/icon-180.png" alt=""><h1>Morningtide</h1></header>
+<p class="lede">A sunrise alarm clock: your own lamps, the screen on your nightstand and a rising dawn chorus bring the morning in
+slowly, and an alarm that rings through Silent mode and Focus makes sure you are up.</p>
+<nav><a href="#start">Getting started</a><a href="#alarm">The alarm</a><a href="#lamps">Your lamps</a><a href="#sound">Sound</a><a href="#plans">Plans</a><a href="#help">Fixing problems</a><a href="#contact">Contact</a></nav>
+
+<h2 id="start">Getting started</h2>
+<p>Open Morningtide, answer a few questions about your mornings, watch tomorrow's half hour of dawn in fifteen seconds, and set your first
+sunrise. iOS asks whether Morningtide may set alarms: allow it, so the alarm rings even when the app is closed.</p>
+<p><strong>Tonight</strong> shows your next morning: when the room starts to glow, when the alarm rings, when the real sun rises where you
+sleep, and the bedtime check. Each way Morningtide will wake you has a lamp beside it: warm when it is ready, blue with a one-tap fix when it
+is not.</p>
+
+<h2 id="alarm">The alarm</h2>
+<ul>
+<li>Alarms are set with Apple's AlarmKit, so they ring through Silent mode and every Focus, and also show on a paired Apple Watch.</li>
+<li>The <strong>safety net</strong> is a second, firmer alarm a few minutes after the first. Stopping the first cancels it.</li>
+<li><strong>Nightstand mode</strong> turns this iPhone or iPad into a dim bedside clock that rises into the sunrise with the dawn chorus.
+Keep the device plugged in and leave Morningtide open on the screen.</li>
+<li>To change one morning, use <strong>Change tomorrow</strong> or <strong>Skip tomorrow</strong> on Tonight; your usual sunrise comes
+back the next day.</li>
+<li>A sunrise that follows the sun is set two weeks ahead each time you open the app. Allow the reminder on Tonight and Morningtide reminds
+you before those mornings run out.</li>
+</ul>
+
+<h2 id="lamps">Your lamps</h2>
+<h3>Apple Home</h3>
+<p>Connect Apple Home in the sunrise's Lamps, choose the lamps beside your bed, and Morningtide stores the sunrise as automations named
+"Morningtide" in your home. A <strong>home hub</strong> (HomePod, HomePod mini or Apple TV) runs them, so your lamps rise even with this
+device off. Without a home hub, Apple Home lamps rise only while nightstand mode is open. Apple Home cannot fade a lamp on its own, so the
+sunrise is a series of small steps; you can see them in the Home app's automations. Morningtide never changes your own automations.</p>
+<h3>Philips Hue</h3>
+<p>Morningtide works with Philips Hue lights. Choose "Pair a Hue bridge", press the round button on top of the bridge when asked, and the
+sunrise is stored on the bridge, which fades the lamps by itself. Nothing leaves your Wi-Fi.</p>
+<h3>Trying it</h3>
+<p>"Preview on the lamps" plays the whole sunrise on your lamps in fifteen seconds and puts them back as they were. At bedtime,
+"Test for five seconds" on Tonight lets you hear the alarm's chorus and see your lamps answer.</p>
+
+<h2 id="sound">Sound</h2>
+<p>Each dawn chorus is a score: voices enter one by one in the order the birds really start singing, and the alarm at the end is the same
+chorus in full voice. Your first choir is the birds where you sleep. Every chorus can be previewed. The recordings come from the U.S.
+National Park Service, Wikimedia Commons and iNaturalist; each one's recordist and licence are in Settings, Sounds and credits.</p>
+
+<h2 id="plans">Plans</h2>
+<p>Your alarm, its safety net, the bedtime check, nightstand mode and the classic dawn are free. Morningtide Pro adds your lamps, more
+sunrises for different days, waking with the real sunrise, every sky and every dawn chorus. Plans are sold by Apple and renew until you
+cancel; cancel in Settings, your name, Subscriptions. Prices are shown in the app before you buy. "Restore" in the app brings back a plan
+bought with the same Apple Account.</p>
+
+<h2 id="help">Fixing problems</h2>
+<h3>The alarm did not ring</h3>
+<p>Check Tonight's Alarm lamp. If it is blue, Morningtide is not allowed to set alarms: tap the fix, or turn on Alarms for Morningtide in
+iOS Settings. If it is warm, open Morningtide once after updating iOS so it can set your alarms again, and send us a note with what
+happened: we read every one.</p>
+<h3>My lamps did not come on</h3>
+<p>Check Tonight's Room lamp. "Not answering" means a lamp had no power or was out of reach of the hub or bridge; "No home hub" means
+Apple Home lamps need nightstand mode. Some dimmers do not switch on at the very lowest brightness: if a lamp stays off early in the
+sunrise and comes on later, that is why.</p>
+<h3>I hear nothing in nightstand mode</h3>
+<p>The chorus in nightstand mode follows the device's volume. Turn the volume up before bed; the alarm itself rings through Silent.</p>
+<h3>The Hue bridge is not found</h3>
+<p>Make sure this device is on the same Wi-Fi as the bridge (not a guest network or mobile data), and that Local Network is allowed for
+Morningtide in iOS Settings. You can also type the bridge's address; the Hue app shows it under Settings, Bridge settings.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Write to <a href="mailto:kaan@maks-global.com?subject=Morningtide">kaan@maks-global.com</a>, or use "Write to the person who builds it"
+in Settings. Please say which iPhone or iPad and which iOS version you use.</p>
+
+<footer><a href="privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a><br>Morningtide is published by Evren Akdam.
+Philips Hue is a trademark of Signify. Apple Home and HomeKit are trademarks of Apple Inc.</footer>
+</div>
+</body>
+</html>
