@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lineweight — Printer guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Lineweight prints stencils true to size on thermal, inkjet and copier setups.">
+<style>
+  :root { --bg:#F6F3EC; --surface:#FFFFFF; --ink:#131114; --muted:#4A464E; --faint:#7A757E; --anchor:#5A3FD1; --line:#E2DDD3; --red:#CC342C; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F0E10; --surface:#1A181C; --ink:#EEEBF2; --muted:#B9B4BF; --faint:#8C8792; --anchor:#A391FF; --line:#2E2B32; --red:#FF5D52; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { margin-bottom: 32px; }
+  .mark { width: 56px; height: 56px; display: block; margin-bottom: 20px; }
+  .eyebrow { font: 600 0.75rem/1.4 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--anchor); }
+  h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; margin-top: 6px; }
+  .lede { color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 28px 0 6px; }
+  p, li { color: var(--muted); margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+  th { color: var(--ink); font-weight: 600; }
+  .stamp { font: 700 0.75rem ui-monospace, 'SF Mono', Menlo, monospace; color: var(--red); border: 1px solid var(--red); border-radius: 2px; padding: 1px 5px; }
+  a { color: var(--anchor); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sheet { background: var(--surface); border-radius: 12px; padding: 8px 24px 24px; border: 0.5px solid var(--line); }
+  .updated { color: var(--faint); font-size: 0.85rem; margin-top: 24px; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.85rem; }
+  footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg class="mark" viewBox="0 0 56 56" role="img" aria-label="A stencil sheet with a millimetre edge"><rect x="8" y="6" width="40" height="44" rx="2" fill="none" stroke="var(--anchor)" stroke-width="2.5" transform="rotate(-6 28 28)"/><path d="M15 33 C21 19 27 37 33 25 S40 21 42 19" fill="none" stroke="var(--anchor)" stroke-width="2.4" stroke-linecap="round" transform="rotate(-6 28 28)"/><path d="M12 46 v-3 M16 46 v-2 M20 46 v-2 M24 46 v-3 M28 46 v-2 M32 46 v-2 M36 46 v-3 M40 46 v-2 M44 46 v-2" stroke="var(--anchor)" stroke-width="1.2" transform="rotate(-6 28 28)"/></svg>
+      <p class="eyebrow">Lineweight · Printer guide</p>
+      <h1>Print it once, measure it, trust it.</h1>
+      <p class="lede">Lineweight prints at 100% with the mirroring your printer needs. Here is what it does for each kind of printer, and the one check that proves the size.</p>
+    </header>
+    <div class="sheet">
+      <h2>The scale check page</h2>
+      <p>From the print sheet's menu, print the scale check page once for each printer. It carries a 50 mm square and a 2 in square. Measure them with a ruler: if they measure true, every stencil from that printer prints at its true size. If they do not, your printer or its app is scaling the page: turn off "fit to page" or any scaling in its settings and print the check again.</p>
+      <h2>Mirroring, by printer</h2>
+      <table>
+        <tr><th>Printer</th><th>What Lineweight does</th><th>Why</th></tr>
+        <tr><td>Thermal stencil printer by AirPrint (Brother PocketJet / S8 tattoo models with AirPrint)</td><td><span class="stamp">MIRRORED</span> sheet</td><td>Thermal printers print the stencil face down, so the design is mirrored. Leave any mirror switch on the printer off: the sheet is already mirrored.</td></tr>
+        <tr><td>Bluetooth thermal printer (203 or 300 dpi)</td><td><span class="stamp">MIRRORED</span> PNG at the printer's dots per inch</td><td>These printers print from their maker's app. Save the PNG for printer app, open it in the printer's app and print it at 100%, with the app's own mirror switch off.</td></tr>
+        <tr><td>Inkjet with stencil ink</td><td><span class="stamp">MIRRORED</span> sheet</td><td>Stencil ink transfers face down, so the design is mirrored.</td></tr>
+        <tr><td>Thermal copier (print first, then copy)</td><td>Normal sheet</td><td>Print the original normally; the copier reverses it onto the stencil sheet.</td></tr>
+        <tr><td>Plain paper (for tracing)</td><td>Normal sheet</td><td>Printed the right way round for tracing.</td></tr>
+      </table>
+      <p>You can switch mirroring for one design on the print sheet. Every mirrored sheet carries a small MIRRORED stamp outside the design, so a mirrored print can't be mistaken for the original.</p>
+      <h2>Line weight and density</h2>
+      <p>Line weight is set in millimetres at the printed size, so a 0.4 mm line prints as 0.4 mm on any printer. Lines thinner than about 0.25 mm may not transfer from a 203 dpi thermal head; if fine lines drop out, raise the printer's density one step or the line weight a little.</p>
+      <h2>PDF and printer files</h2>
+      <p>Save PDF writes a true-size PDF for any printer or computer. PNG for printer app writes a 1-bit image at your printer's resolution with the size recorded in the file, for printers that print from their own app.</p>
+      <p class="updated">Updated 16 December 2026.</p>
+    </div>
+    <footer>
+      <p>© 2026 MAKS Yazılım ve Teknoloji. All rights reserved.</p>
+      <p><a href="./">Support</a> · <a href="printer-guide.html">Printer guide</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+      <p>Lineweight is not affiliated with Apple Inc. or with any printer, paper or ink maker. Printer and product names belong to their owners and are used only to say which printers the app prints to.</p>
+    </footer>
+  </div>
+</body>
+</html>
