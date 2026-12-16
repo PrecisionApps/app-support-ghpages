@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Candidacy Privacy Policy</title>
+<meta name="description" content="How Candidacy, the spoken mock interview app, handles your voice, your answers, your documents and your purchases.">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--paper:#F7F3EA;--sheet:#FFFCF5;--rule:#DDD4C2;--ink:#1A1D24;--ink2:#5F636C;--brass:#9A6B1E;
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --serif:ui-serif,"New York",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--paper:#15181F;--sheet:#1D2129;--rule:#323846;--ink:#ECE6D9;--ink2:#A3A7B0;--brass:#D9A957}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:48px 20px 40px}
+header{display:flex;gap:16px;align-items:center}
+header img{width:64px;height:64px;border-radius:14px}
+h1{margin:0;font:600 30px/1.15 var(--serif);color:var(--ink)}
+h2{margin:32px 0 8px;font:600 21px/1.3 var(--serif);color:var(--ink)}
+p,li{margin:0 0 10px}
+ul{padding-left:22px}
+a{color:var(--brass)}
+strong{color:var(--ink);font-weight:600}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:14px 18px;margin:20px 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+footer a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/icon-180.png" alt=""><h1>Candidacy Privacy Policy</h1></header>
+<p>Last updated 16 December 2026. Candidacy is made by MAKS Yazılım ve Teknoloji Sanayi Ticaret A.Ş. ("we").</p>
+
+<div class="sheet"><strong>The short version.</strong> Candidacy has no account. Your voice is recorded and turned into text on your
+iPhone or iPad, and your recordings stay there. To run the interviewer and score your answers, the words you said (as text, never the
+audio) go through our coach server to our AI providers, Anthropic and OpenAI. Our server keeps no transcripts and no documents: only a
+daily usage count per member. We collect anonymous usage events, and purchases go through Apple and Adapty.</div>
+
+<h2>Your voice and your answers</h2>
+<ul>
+<li>The microphone runs only while a practice question or a mock interview is on screen. It never runs in the background, during a phone
+call, or while you use another app.</li>
+<li>Your answers are turned into text on your device by Apple's speech recognition. On iOS 18 to 25, if your device has no on-device model
+for your language and you turn on "Use Apple’s speech service" in Settings › Speech, Apple's servers transcribe the clip under Apple's privacy
+policy. It is off by default.</li>
+<li>Your recordings, your marked answers, scores and plans are stored only on your device. Recordings are deleted after 30 days unless you
+choose 90 days or "Forever" in Settings. Deleting the app deletes them.</li>
+<li>Pace, pauses, filler words and length are measured on your device from the audio. The audio is never uploaded.</li>
+</ul>
+
+<h2>The AI coach</h2>
+<ul>
+<li>When you finish an answer, its text, the question, the role you are preparing for and the facts you kept from your résumé or story bank
+are sent to our coach server (hosted on Cloudflare) and from there to Anthropic or OpenAI, which score the answer, write the stronger
+version and play the interviewer.</li>
+<li>The interviewer's lines are turned into speech by OpenAI. The interviewers are AI voices.</li>
+<li>Anthropic and OpenAI process this data under their API terms, which do not allow them to train their models on it.</li>
+<li>Our server does not store your answers, transcripts, résumé, job postings or scores. It keeps, per member and per day, how many
+questions, interviews and documents were used (to apply the fair-use limits), keyed by a one-way hash of your anonymous purchase profile ID.
+It also records the cost of each AI call, without its content.</li>
+<li>You can turn the AI coach off in Settings › Privacy. Your delivery is still measured on your device; content scores and rewrites stop.</li>
+</ul>
+
+<h2>Job postings, your résumé and company notes</h2>
+<ul>
+<li>A posting you paste, share or link to, and a résumé you import, are sent to the coach server and an AI provider to pick out the
+questions, must-haves and facts. Only the structured result is saved, on your device. The file itself and the full text are not kept by us.</li>
+<li>For a company brief, the company name and posting may be used for one web search through Anthropic. Results are labelled "from the web".</li>
+</ul>
+
+<h2>Purchases</h2>
+<ul>
+<li>Membership is sold through Apple. Apple handles payment; we never see your card or Apple ID.</li>
+<li>Adapty, our subscription service, receives the App Store purchase records and an anonymous profile ID to tell the app whether you are a
+member. Our server asks Adapty the same question before it runs a member's request.</li>
+</ul>
+
+<h2>Anonymous usage events</h2>
+<p>To improve the app we record anonymous events: which screens were opened, which features were used, whether a purchase started or finished,
+and coarse buckets such as a score band or a duration range. They never contain what you said, your documents, a company name or any free
+text, and they are not linked to your identity. They are sent to our analytics service on Cloudflare.</p>
+
+<h2>Device check</h2>
+<p>The app uses Apple's App Attest to prove to our server that requests come from the genuine app on a real Apple device. This uses a key
+created on your device; it identifies the app installation, not you.</p>
+
+<h2>Notifications and calendar</h2>
+<ul>
+<li>Reminders, the warm-up before your interview and "How did it go?" are local notifications scheduled on your device. Company names appear
+on the Lock Screen only if you allow it.</li>
+<li>"Add to Calendar" writes one event to your calendar when you tap it. Candidacy cannot read your calendar.</li>
+</ul>
+
+<h2>Your choices</h2>
+<ul>
+<li>Settings › Export my data saves your answers, plans and stories as files you control.</li>
+<li>Settings › Delete everything removes every answer, recording, plan, story and document from the device and asks our server to forget
+your usage counts.</li>
+<li>Candidacy is not directed at children under 13.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:kaan@maks-global.com?subject=Candidacy%20privacy">kaan@maks-global.com</a>.
+We will answer within 30 days. We will post any change to this policy on this page with a new date.</p>
+
+<footer><a href="./">Candidacy support</a> · <a href="./terms.html">Terms of Use</a></footer>
+</div>
+</body>
+</html>
