@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Breathprint Support</title>
+<meta name="description" content="Help for Breathprint, the CPAP data viewer that reads your machine's SD card on iPhone and iPad: compatible machines, card readers, how the numbers are made and tested, membership and contact.">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--paper:#F3F1EA;--sheet:#FBFAF5;--rule:#E1DED4;--ink:#15181C;--ink2:#4F5660;--ink3:#878D95;--breath:#0B7C8C;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0B0D10;--sheet:#12151A;--rule:#232A33;--ink:#EDEFF2;--ink2:#A6AFB8;--ink3:#6B747E;--breath:#5CCCDA}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink2);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 40px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+header img{width:64px;height:64px;border-radius:14px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
+h1{margin:4px 0 0;font:700 clamp(28px,4.4vw,36px)/1.15 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.lede{margin:16px 0 28px}
+h2{margin:40px 0 10px;font:700 22px/1.25 var(--sans);color:var(--ink);padding-top:12px;border-top:1.5px solid var(--ink)}
+h3{margin:24px 0 6px;font:600 17px/1.4 var(--sans);color:var(--ink)}
+p,li{margin:0 0 10px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+a{color:var(--breath)}
+strong{color:var(--ink);font-weight:600}
+.note{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;background:var(--sheet);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.cap{font-size:14px;color:var(--ink3)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+nav.toc{font-size:15px}
+nav.toc a{margin-right:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/icon-180.png" alt=""><div><p class="eyebrow">Breathprint</p><h1>Support</h1></div></header>
+<p class="lede">Your CPAP machine writes every breath to its SD card. Breathprint reads that card on your iPhone or iPad and shows every night, from a month down to a single breath, with the machine's own figures beside it. No computer and no account; nothing leaves your device.</p>
+<nav class="toc"><a href="#machines">Machines</a><a href="#readers">Card readers</a><a href="#import">Importing</a><a href="#numbers">How the numbers are made</a><a href="#testing">How it is tested</a><a href="#membership">Membership</a><a href="#moving">New device</a><a href="#contact">Contact</a></nav>
+
+<h2 id="machines">Which machines it reads</h2>
+<p>Breathprint 1.0 reads SD cards from <strong>ResMed AirSense 10 and 11</strong> and <strong>AirCurve 10 and 11</strong> machines. Breathprint is not affiliated with ResMed.</p>
+<p>Cards from Philips DreamStation and System One, Fisher &amp; Paykel, Löwenstein, BMC and Resvent are recognised, and the app says plainly that this version cannot read them. DreamStation 2 encrypts its card. You can ask to be told when a maker becomes readable: the switch on that screen keeps your answer on the device.</p>
+
+<h2 id="readers">Card readers</h2>
+<ul>
+<li><strong>iPhone 15 and later, and iPad with USB-C:</strong> any USB-C SD card reader.</li>
+<li><strong>iPhone with Lightning:</strong> Apple's Lightning to SD Card Camera Reader.</li>
+</ul>
+<p>Breathprint only reads the card. Nothing is written to it, renamed or deleted, so the machine keeps recording as before.</p>
+
+<h2 id="import">Importing a card</h2>
+<ol>
+<li>Take the SD card out of the side of the machine (it is safe to do in the morning, with the machine off or idle).</li>
+<li>Put it in the reader and connect the reader.</li>
+<li>In Breathprint, tap the card button, then in the next screen choose the card under Locations (it is often called RESMED or NO NAME) and tap Open.</li>
+</ol>
+<p>Last night opens as soon as it is read; the rest of the card follows. The next time, only new nights are read, usually in a few seconds. Put the card back in the machine before bed.</p>
+<h3>If something goes wrong</h3>
+<ul>
+<li><strong>"That's a folder inside the card"</strong>: choose the card itself (the top level), not the DATALOG folder inside it.</li>
+<li><strong>"This isn't a CPAP card"</strong>: the folder chosen holds no machine data; choose the SD card from the machine.</li>
+<li><strong>"Nothing recorded yet"</strong>: the card has no nights on it. Use the machine tonight and import tomorrow morning.</li>
+<li><strong>"The card was taken out"</strong>: the nights read so far are kept. Put the card back and import again; it picks up where it stopped.</li>
+<li><strong>"This device is out of space"</strong>: Settings → Breath-by-breath detail keeps waveforms for a shorter time; summaries are always kept.</li>
+<li><strong>"No new nights"</strong>: every night on the card is already in Breathprint.</li>
+<li><strong>"The card could not be read"</strong>: try another reader, or copy the card to Files and choose the copy; if it still fails, write to us with the machine model.</li>
+</ul>
+<p>The sample card in the app (Settings → People and machines → Add the sample card) is written on your device by Breathprint's own card writer and read through the same importer, so you can look around before your own card is at hand. It is not anyone's therapy data.</p>
+
+<h2 id="numbers">How the numbers are made</h2>
+<p>Breathprint shows what your machine recorded. Every number is either the machine's own figure from its daily record (usage, AHI and its split, leak and pressure percentiles, the settings in force) or a count, sum, average or percentile of values the machine recorded. The headline AHI is always the machine's own. Breathprint does not detect events from the flow, does not label nights mild, moderate or severe, and gives no advice about pressure or settings.</p>
+<div class="note"><strong>Talk to your doctor before changing any setting.</strong> Breathprint is not a medical device. It does not diagnose, score or treat anything; it shows the data your machine stores.</div>
+<p>Each night is also checked against the machine: Breathprint adds up the night's detail files and compares usage (within one minute for each time the mask was on) and every events-per-hour index with the machine's own daily record. A night that agrees says "Matches your machine's own record"; one that does not says what differs. Settings → How these numbers are made explains every figure.</p>
+
+<h2 id="testing">How it is tested</h2>
+<table>
+<tr><th>Check</th><th class="n">Result</th></tr>
+<tr><td>Synthetic cards with every edge case (seven cards, known answers)</td><td class="n">1,652 of 1,652 checks</td></tr>
+<tr><td>Files read the same as two independent EDF readers (pyEDFlib, edfio): PhysioNet sleep recordings, files Breathprint writes, real ResMed files</td><td class="n">291 of 291 files</td></tr>
+<tr><td>Real nights compared with the machine's own record (usage and every index), from four machines in public test data</td><td class="n">13 of 13 nights</td></tr>
+</table>
+<p class="cap">As of December 16, 2026. The real nights come from data their owners published under the MIT licence. Breathprint has not yet been tested on a card read on a physical iPhone or iPad by us; reports from real cards are welcome at the address below.</p>
+
+<h2 id="membership">Membership</h2>
+<p>Last night is open in full every morning, with summaries of the last seven nights. A membership opens every night in full, trends over any range, nights side by side, the doctor report, CSV and archive exports, and Apple Health beside the night. It is sold by Apple: yearly (the usual choice), weekly, or once for good; some territories also offer the yearly in monthly payments over twelve months. Prices are shown in the app before you buy.</p>
+<ul>
+<li><strong>Cancel or change:</strong> iPhone Settings → your name → Subscriptions → Breathprint Membership, or Breathprint → Settings → Manage membership.</li>
+<li><strong>Restore on a new device:</strong> Breathprint → Settings → Restore purchases (same Apple Account).</li>
+</ul>
+
+<h2 id="moving">Moving to a new iPhone or iPad</h2>
+<p>Your nights are not kept in iCloud. In Reports, tap Save a Breathprint archive and save the file where you choose (Files, AirDrop); on the new device, open it from Reports → Open an archive. Or simply import your card again: the card holds months of nights.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions, a card that does not read, or a number that looks wrong: <a href="mailto:kaan@maks-global.com?subject=Breathprint%20support">kaan@maks-global.com</a>. Please leave anything about your health out of the message; a description of the screen and the machine model is enough.</p>
+
+<footer>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+<p>Breathprint is published by Evren Akdam. Last updated December 16, 2026.</p>
+</footer>
+</div>
+</body>
+</html>
