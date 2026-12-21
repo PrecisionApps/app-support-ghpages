@@ -190,6 +190,12 @@ main > section:first-of-type{padding-top:40px}
 .foot p{margin:0 0 6px}
 @media print{.bar,.hero figure,.rail,.toc{display:none}body,.night{background:#fff;color:#000}h1,h2,h3{color:#000}.ticket{box-shadow:inset 0 0 0 1px #999}}
 /* shared:end */
+.setup{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;margin:18px 0 16px}
+.setup a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:16px;font-weight:600}
+.setup .download{background:#FFB020;color:#0B0D10;padding:8px 16px;border-radius:8px;text-decoration:none}
+.setup .download:hover{background:#FFC252}
+@media (max-width:490px){.setup a{width:100%}.setup{margin-bottom:10px}}
+@media print{.setup{display:none}}
 </style>
 </head>
 <body>
@@ -210,6 +216,10 @@ main > section:first-of-type{padding-top:40px}
       <div class="intro">
         <p class="plate">Install the bridge</p>
         <h1>One command, on the machine where your agents run.</h1>
+        <div class="setup">
+          <a class="download" href="https://apps.apple.com/app/id6842716682">Get Signalman on the App Store</a>
+          <a href="#install">Show install command</a>
+        </div>
         <p class="lede">The bridge is a small program in plain JavaScript that runs as you. It needs no administrator password, keeps its program and its state in one folder, and you can read every line of it before you run it.</p>
       </div>
     </div>
@@ -377,8 +387,8 @@ main > section:first-of-type{padding-top:40px}
     </ul>
     <p>Once installed, the same files are in <code class="nb">~/.signalman/current</code>. To read a release without installing it, fetch the manifest; its <code class="nb">file</code> and <code class="nb">sha256</code> fields name the archive and its SHA-256:</p>
     <figure class="ticket"><pre><code>curl -fsSL https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr>releases/<wbr><span class="seg">latest.json</span></code></pre><figcaption><span>The release manifest</span><span>Run anywhere</span></figcaption></figure>
-    <p>Then download that archive from the same place and unpack it. For release 1.0.2:</p>
-    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr>releases/<wbr><span class="seg">signalman-bridge-1.0.2.tar.gz</span></code><code>tar -xzf <span class="seg">signalman-bridge-1.0.2.tar.gz</span></code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
+    <p>Then download that archive from the same place and unpack it. For release 1.0.3:</p>
+    <figure class="ticket"><pre><code>curl -fsSLO https://<wbr><span class="seg">precisionapps.github.io/</span><wbr><span class="seg">app-support-ghpages/</span><wbr>signalman/<wbr>releases/<wbr><span class="seg">signalman-bridge-1.0.3.tar.gz</span></code><code>tar -xzf <span class="seg">signalman-bridge-1.0.3.tar.gz</span></code></pre><figcaption><span>Download and unpack</span><span>Run anywhere</span></figcaption></figure>
     <p>The folder holds <code class="nb">bin</code>, <code class="nb">lib</code>, <code class="nb">package.json</code>, a README and the LICENSE.</p>
     <h3>Licence</h3>
     <p>FSL-1.1-MIT, the Functional Source License with MIT as its future licence. You may read, run, change and share the bridge for any purpose except a product that competes with Signalman. Two years after each release is published, that release is also yours under the MIT licence.</p>
@@ -389,10 +399,10 @@ main > section:first-of-type{padding-top:40px}
     <h2 id="verify-h">Check a release</h2>
     <p>The manifest names one archive with its SHA-256, size and minimum Node, and is signed with Signalman's release key (ECDSA P-256 with SHA-256). The installer checks the manifest's signature against that key with <code class="nb">openssl</code>, then the archive's SHA-256 and size against the manifest, before it unpacks anything; where no <code class="nb">openssl</code> is found it stops and says so. <code class="nb">signalman update</code> checks the same signature against the release keys built into the bridge, shows the version, date and size and asks before it changes anything, never updates by itself, and never moves to an older release than the one installed. The install script itself comes from the address you fetch it from, which is why reading it first is offered above.</p>
     <p>To check an archive yourself, compare its SHA-256 with the manifest's <code class="nb">sha256</code>:</p>
-    <figure class="ticket"><pre><code>shasum -a 256 <span class="seg">signalman-bridge-1.0.2.tar.gz</span></code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
-    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.2.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
+    <figure class="ticket"><pre><code>shasum -a 256 <span class="seg">signalman-bridge-1.0.3.tar.gz</span></code></pre><figcaption><span>SHA-256 of the archive</span><span>macOS</span></figcaption></figure>
+    <p>On Linux the same check is <code>sha256sum signalman-bridge-1.0.3.tar.gz</code>. The release key's public half, as <code class="nb">lib/release.mjs</code> pins it:</p>
     <p class="key"><code>BFs5u3J5qp170QpRVGuIKN3aOARSoDwn4VYBPLQVmuixRIpsKRi4gg29CMWVGRLiC3wnyuPuUjpYWYHtfY_QbfU</code></p>
-    <p>The install script of release 1.0.2, saved as above, has this SHA-256 (<code class="nb">shasum -a 256 signalman-install.sh</code>):</p>
+    <p>The install script of release 1.0.3, saved as above, has this SHA-256 (<code>shasum -a 256 signalman-install.sh</code>):</p>
     <p class="key"><code>47b584efda7769d5533cdc1654a1327c95a23821efcdc1a0a5be0b139ceb7f63</code></p>
     <p>Releases are served from this site, the address the install command uses, and from Signalman's relay, the second door. Both hold the same signed files, and every check above is the same whichever answers, so neither address can substitute a release.</p>
   </section>

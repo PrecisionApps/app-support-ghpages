@@ -1,12 +1,12 @@
 {
   "name": "signalman-bridge",
-  "version": "1.0.2",
-  "file": "signalman-bridge-1.0.2.tar.gz",
-  "sha256": "4a78bb49d54fd3640f77eb628e8f5163f4ffc3cbf6b56458f75e0209159998e0",
-  "size": 309400,
+  "version": "1.0.3",
+  "file": "signalman-bridge-1.0.3.tar.gz",
+  "sha256": "d63202542b37f3e300843d54e76f0d712f242cd6cc0299c29469e5a4b5631914",
+  "size": 309585,
   "minNode": "22.0.0",
-  "released": "2026-12-04T00:00:00Z",
-  "sequence": 2,
+  "released": "2026-12-21T00:00:00Z",
+  "sequence": 3,
   "license": "FSL-1.1-MIT",
   "commands": {
     "install": "curl -fsSL https://precisionapps.github.io/app-support-ghpages/signalman/install.sh | sh",
@@ -16,5 +16,5 @@
     "update": "signalman update",
     "uninstall": "signalman uninstall"
   },
-  "signature": "ptogL-IoYonWmRyM5Q_rAyK7CLeAvTRswwkuH79o-fEQelV-TTmV9XsHyTlqwmRnmimHGRkAD17D07sq4plEqg"
+  "signature": "nUf_oFFVBGWssABDPvecrTqT6aZFiubnI7NZ-Yf-AaSSLjyufbiniCL5Mi5f7MV4mLBQbg110D-9dhzpjuYdvQ"
 }
