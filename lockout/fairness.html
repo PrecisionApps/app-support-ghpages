@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showbell · Who was first</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Showbell measures who buzzed first, with the numbers.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --stage:#0E0B14; --plate:#1E1728; --line:#3A2F48; --ink:#F6F0E6; --soft:#B9AFC4; --lamp:#FFB23F; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 ui-rounded, -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: radial-gradient(900px 520px at 50% -120px, #4A2F2A 0, var(--stage) 70%) no-repeat var(--stage); color: var(--ink); min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 40px; }
+  header { margin-bottom: 28px; }
+  .icon { width: 76px; height: 76px; border-radius: 18px; display: block; margin-bottom: 18px; }
+  .name { color: var(--lamp); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+  h1 { font-size: 2.1rem; line-height: 1.12; font-weight: 900; margin-top: 10px; }
+  .lede { color: var(--soft); margin-top: 10px; }
+  h2 { font-size: 1.08rem; font-weight: 800; margin: 26px 0 4px; color: var(--lamp); }
+  p, li { color: #DCD4E2; }
+  ul { margin: 6px 0 0 20px; }
+  a { color: var(--lamp); }
+  main { background: var(--plate); border: 1px solid var(--line); border-radius: 20px; padding: 4px 24px 26px; }
+  .scroll { overflow-x: auto; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); color: #DCD4E2; }
+  th { color: var(--ink); }
+  .updated { font-size: 0.85rem; margin-top: 24px; }
+  footer { margin-top: 28px; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="icon" src="icon.png" alt="Showbell icon: a lit amber game-show buzzer">
+      <p class="name">Showbell &middot; Who was first</p>
+      <h1>Who was first, fairly.</h1>
+      <p class="lede">A buzzer that believes the first message to arrive gives close calls to the best connection. Showbell times each press on the phone it happened on.</p>
+    </header>
+    <main>
+      <h2>Buzzers light together</h2>
+      <p>When the host taps Arm, every phone lights at the same planned moment. Each phone’s clock is compared with the host’s several times a second to make that possible.</p>
+      <h2>Timed where it happened</h2>
+      <p>Each phone measures the time from its own light to the touch. A slow network delays the message, but it cannot change the number inside it.</p>
+      <h2>Waiting for evidence</h2>
+      <p>A faster press on a slower network can arrive second. While the buzzers are lit, every phone keeps saying “not pressed yet”, and Showbell decides when everybody else is ruled out.</p>
+      <h2>Too close to call</h2>
+      <p>Every time has a measuring error: how often the screen refreshes and how often it reads a touch. That is about 5 ms either way on an iPhone, and more in a browser. If two players are closer than their errors, Showbell says “too close to call” and the host’s tie rule decides.</p>
+      <h2>What we measured</h2>
+      <div class="scroll"><table>
+      <tr><th>Room</th><th>Right order, 10 ms apart or more</th><th>Right order, 20 ms or more</th><th>Wrongly certain, at worst</th><th>First message to arrive, 10 ms or more</th></tr>
+      <tr><td>Nearby</td><td>99.97%</td><td>99.97%</td><td>0.000%</td><td>99.2%</td></tr>
+      <tr><td>Busy Wi-Fi</td><td>99.96%</td><td>99.97%</td><td>0.024%</td><td>91.5%</td></tr>
+      <tr><td>Through the internet</td><td>99.0%</td><td>99.8%</td><td>0.016%</td><td>67.4%</td></tr>
+      <tr><td>Mixed room</td><td>99.4%</td><td>99.9%</td><td>0.011%</td><td>61.9%</td></tr>
+      <tr><td>Class of 30 in browsers</td><td>95.4%</td><td>98.7%</td><td>0.013%</td><td>70.4%</td></tr>
+      </table></div>
+      <p>One million simulated rounds for each kind of room, December 17, 2026. These are simulations of networks, screens and touches. They have not yet been measured on real phones. The last column is what a buzzer that trusts the first message to arrive would get right in the same rounds.</p>
+      <h2>What it cannot do</h2>
+      <p>Through the internet, the slowest connection sets how quickly the answer can come: in the simulation, within 0.4 seconds in 95 of 100 rounds. Close calls in a browser are called “too close” more often than in the app. Buzzing while the host is still reading is offered only when everybody is nearby, because through the internet it would leave most close rounds undecided.</p>
+      <h2>Somebody cheats?</h2>
+      <p>A changed browser page cannot claim a press faster than its own connection allows. Impossible times are moved to the earliest possible moment and marked for the host.</p>
+    </main>
+    <footer>
+      <p><a href="./">Help</a> · <a href="fairness.html">Who was first</a> · <a href="privacy.html">Privacy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></p>
+      <p>© 2026 MAKS Yazılım ve Teknoloji. Showbell is not affiliated with Apple Inc., with any television show or with its producers.</p>
+    </footer>
+  </div>
+</body>
+</html>
