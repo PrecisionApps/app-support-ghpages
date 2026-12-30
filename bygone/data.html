@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Townsite · Street plan data</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The open data behind the street plans in Townsite.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#F9FAFA; --surface:#FFFFFF; --ink:#14181A; --muted:#626869; --faint:#7E8588; --anchor:#6C2E5C; --line:#DEE1E3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111315; --surface:#1C1F21; --ink:#ECEEEF; --muted:#A0A6AA; --faint:#7D8387; --anchor:#CE92BC; --line:#34383B; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { margin-bottom: 28px; }
+  .icon { width: 64px; height: 64px; border-radius: 15px; display: block; margin-bottom: 20px; }
+  h1 { font-family: 'Old Standard TT', 'Iowan Old Style', Palatino, Georgia, serif; font-size: 2.2rem; line-height: 1.15; font-weight: 400; }
+  .lede { color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 26px 0 4px; }
+  p, li { color: var(--muted); margin: 6px 0; }
+  ul { padding-left: 22px; }
+  a { color: var(--anchor); }
+  .updated { color: var(--faint); font-size: 0.85rem; margin-top: 24px; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+  footer p { color: var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="icon" src="icon.png" alt="">
+      <h1>Where the street plans lie.</h1>
+      <p class="lede">Townsite places the fire insurance plans of the Library of Congress with an open data set. As its licence asks, our adapted version is offered here to everyone.</p>
+    </header>
+    <h2>The data</h2>
+    <p>The positions come from mapsnap v2.0, built from the scans of the Library of Congress and from OpenStreetMap. © OpenStreetMap contributors and mapsnap. The data is made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>, and so is our adapted version.</p>
+    <h2>What we changed</h2>
+    <p>We cut the outlines to a fixed grid, matched each page to its smaller copy in the Library’s open storage, corrected the match where a volume holds the same page twice, and packed the result by state.</p>
+    <h2>Download</h2>
+    <p><a href="street-plans-1.0.zip">street-plans-1.0.zip</a> holds the packed files by state, a description of the format and the script that makes them.</p>
+    <h2>The scans</h2>
+    <p>Sanborn Maps, Library of Congress, Geography and Map Division. No known restrictions on publication for the pages shown.</p>
+    <h2>Other sources</h2>
+    <p>Survey maps and elevation: US Geological Survey, National Geospatial Program. Photographs from above: US Department of Agriculture and US Geological Survey. Streets, addresses: US Census Bureau. Where a house number stands: National Address Database, US Department of Transportation. Place names: US Board on Geographic Names. All public domain.</p>
+    <footer>
+      <p>© 2026 MAKS Yazılım ve Teknoloji. All rights reserved.</p>
+      <p><a href="./">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="data.html">Street plan data</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+      <p>Townsite is an independent app. It is not made or endorsed by the US Geological Survey, the Library of Congress, the Census Bureau, the Department of Transportation or Apple.</p>
+    </footer>
+  </div>
+</body>
+</html>
