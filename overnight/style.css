@@ -32,3 +32,4 @@ footer .in{padding-top:20px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:
 .w.q{border:2px dashed var(--ink)}
 .w.fold{background-image:linear-gradient(225deg,#1A2233 0 7px,transparent 7px)}
 @media (prefers-color-scheme:dark){.w.soon{background-color:#5B5238}.w.dark{background-color:#5673B4}}
+.pages a{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pages img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
